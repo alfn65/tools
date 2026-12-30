@@ -41,12 +41,14 @@ header{background:linear-gradient(120deg,#0b1a3a,#12285a,#1f3c7d,#0b1a3a);backgr
 header{border-bottom:5px solid #c9a227}header h1{color:#e8c95a}section{border-color:#c9a22799;border-top:3px solid #c9a227}.utama{border-color:#c9a227}.bar i{background:linear-gradient(90deg,#12285a,#2c4d94)}.bar.t i{background:linear-gradient(90deg,#9a7410,#d9b640)}
 .bar.t i{background:linear-gradient(90deg,#800f2f,#b8405e)}#tanpa{color:#800f2f}
 table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:right;white-space:nowrap}td input{width:92px;padding:5px}
+td[data-t]{cursor:pointer}td.pilih{background:#1c4fa0;color:#fff;font-weight:700;border-radius:8px;animation:klip 1s ease-in-out infinite}@keyframes klip{50%{background:#29a9e6}}
 </style></head><body><main>
 <header><svg id="hero" width="90" height="120"></svg><h1>TecProtec</h1><div>HP jatuh? Tenang, perbaikan tanpa batas · by bolttech</div>
 <p><button id="pasang">📲 Install Aplikasi</button></p><small id="info" style="color:#fff"></small></header>
 
 <section id="pasti"><h2>Apa itu PASTI?</h2><small>Tap hurufnya, Kak.</small><div id="huruf"></div><div id="materi" aria-live="polite"></div>
 <small>SPESIAL: <b>Flagship Forever</b>, buyback 50% untuk upgrade · khusus iPhone 18 Series.</small></section>
+
 <style>#huruf{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0}
 #huruf button{aspect-ratio:1;padding:0;font-size:30px;font-weight:900;color:#e8c95a;background:#12285a;border:2px solid #c9a227;border-radius:12px;animation:lompat 2.5s ease-in-out infinite}
 #huruf button:nth-child(2){animation-delay:.15s}#huruf button:nth-child(3){animation-delay:.3s}#huruf button:nth-child(4){animation-delay:.45s}#huruf button:nth-child(5){animation-delay:.6s}
@@ -56,26 +58,15 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px
 #materi .ik{font-size:54px;display:inline-block;animation:gerak 1.6s ease-in-out infinite}#materi h3{margin:6px 0;color:#12285a;font-size:19px}
 #materi ul{text-align:left;margin:8px 0 0;padding-left:20px}#materi li{animation:geserin .4s both}#materi li:nth-child(2){animation-delay:.15s}#materi li:nth-child(3){animation-delay:.3s}
 @keyframes muncul{from{opacity:0;transform:scale(.6) translateY(-20px)}}@keyframes gerak{50%{transform:translateY(-7px) rotate(8deg)}}@keyframes geserin{from{opacity:0;transform:translateX(-24px)}}</style>
-<section><h2>1. Harga HP (harga akhir invoice, setelah diskon)</h2>
-<input type="text" id="harga" inputmode="numeric" placeholder="Rp 0">
-<p id="band" class="mut">Masukkan harga HP.</p><div class="g" id="tenor"></div>
-<label class="r"><input type="checkbox" id="ip18"><span>iPhone 18 Series + Flagship Forever<br><small>12 bln tambah Rp 499.000; 24 & 36 bln sudah termasuk</small></span></label></section>
 
-<section><details><summary><b>Tabel harga & band</b></summary>
-<div style="overflow-x:auto"><table id="tabel"></table></div>
-<div class="form"><button type="button" id="edit">✏️ Edit harga</button><input type="password" id="pinH" placeholder="PIN" hidden><button type="button" id="simpanH" class="utama" hidden>Simpan ke Google Sheet</button><small id="msgH"></small></div></details></section>
 
-<section><h2>2. Benefit yang didapat</h2><ul id="benefit"></ul></section>
+<section><h2>Benefit yang didapat</h2><div id="cek"><label><input type="checkbox" value="12"> 12 bln</label><label><input type="checkbox" value="24"> 24 bln</label><label><input type="checkbox" value="36"> 36 bln</label></div><ul id="benefit"></ul></section>
 
-<section><h2>3. Pakai vs tanpa TecProtec</h2>
-<small>Jumlah klaim otomatis ikut tenor (1 tahun = 1x). Beberapa kerusakan sekaligus tetap dihitung 1 klaim.</small><div id="rusak"></div>
-<div id="fix"></div>
-<div class="bar">Pakai TecProtec<i id="bp"></i></div><div class="bar t">Tanpa TecProtec<i id="bt"></i></div>
-<div class="vs"><div>Pakai TecProtec<b id="pakai">–</b><small id="d1"></small></div><div>Tanpa TecProtec<b id="tanpa">–</b><small id="d2"></small></div></div>
-<p id="hemat"></p>
-<small>TecProtec dibayar 1x di awal, lalu 5% dari harga HP setiap klaim, apapun kerusakannya. Biaya tanpa TecProtec hanya estimasi. Yang ditanggung: kerusakan fisik & cairan tidak disengaja; cacat pabrik atau aus karena pemakaian belum tentu ditanggung.</small></section>
 
-<section><h2>4. Cara klaim</h2><ol>
+
+
+
+<section><h2>Cara klaim</h2><ol>
 <li><b>Ajukan</b> lewat <a href="https://device.bolttech.id/service-request" target="_blank">device.bolttech.id/service-request</a> atau ERASPACE, pilih jenis kerusakan. <b>Maksimal 3 hari kalender</b> sejak kejadian.</li>
 <li><b>Approval</b> 1 hari kerja setelah daftar; info biaya lewat email/SMS.</li>
 <li><b>Bayar</b> biaya layanan 5% dari harga perangkat di invoice.</li>
@@ -84,7 +75,23 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px
 <li><b>Diantar</b> kembali, garansi perbaikan 90 hari.</li></ol>
 <p><b>Sebelum dijemput:</b> backup data, logout semua akun, cabut SIM card. Kalau tidak bisa diperbaiki, diganti unit sama/setara sesuai S&K (bisa tanpa box & aksesori).</p></section>
 
-<section><h2>5. Bukti klaim customer</h2>
+<section><h2>Pakai vs Tanpa TecProtec</h2><small>Harga akhir invoice, setelah diskon.</small>
+<input type="text" id="harga" inputmode="numeric" placeholder="Rp 0">
+<p id="band" class="mut">Masukkan harga HP.</p><div class="g" id="tenor"></div>
+<label class="r"><input type="checkbox" id="ip18"><span>iPhone 18 Series + Flagship Forever<br><small>12 bln tambah Rp 499.000; 24 & 36 bln sudah termasuk</small></span></label>
+<small>Jumlah klaim otomatis ikut tenor (1 tahun = 1x). Beberapa kerusakan sekaligus tetap dihitung 1 klaim.</small><div id="rusak"></div>
+<div id="fix"></div>
+<div class="bar">Pakai TecProtec<i id="bp"></i></div><div class="bar t">Tanpa TecProtec<i id="bt"></i></div>
+<div class="vs"><div>Pakai TecProtec<b id="pakai">–</b><small id="d1"></small></div><div>Tanpa TecProtec<b id="tanpa">–</b><small id="d2"></small></div></div>
+<p id="hemat"></p>
+<small>TecProtec dibayar 1x di awal, lalu 5% dari harga HP setiap klaim, apapun kerusakannya. Biaya tanpa TecProtec hanya estimasi. Yang ditanggung: kerusakan fisik & cairan tidak disengaja; cacat pabrik atau aus karena pemakaian belum tentu ditanggung.</small></section>
+
+<section><details><summary><h2 style="display:inline">Tabel harga & band</h2></summary>
+<div style="overflow-x:auto"><table id="tabel"></table></div>
+<p id="pilihan" style="text-align:center;font-weight:800;color:#12285a">Tap band di tabel.</p>
+<div class="form"><button type="button" id="edit">✏️ Edit harga</button><input type="password" id="pinH" placeholder="PIN" hidden><button type="button" id="simpanH" class="utama" hidden>Simpan ke Google Sheet</button><small id="msgH"></small></div></details></section>
+
+<section><h2>Bukti klaim customer</h2>
 <div id="list">Memuat...</div>
 <h2 style="margin-top:16px">Kirim testimoni</h2><div class="form">
 <input type="file" id="foto" accept="image/*" multiple>
@@ -99,7 +106,7 @@ const API=window.API_URL||"";
 let BAND=[[2e6,199,399,499],[3e6,299,499,599],[4e6,399,699,899],[5e6,499,849,1199],[1e7,699,1199,1599],[15e6,1249,2149,2999],[2e7,1749,2999,3999],[35e6,2499,3999,5999],[5e7,3799,5999,8999],[75e6,5499,8749,12999],[1e8,7699,12249,17999]].map(([m,...p])=>[m,...p.map(x=>x*1000)]);
 const DMG=[["Layar",30],["Baterai",20],["Mesin",40],["Speaker",10]];
 const $=id=>document.getElementById(id),rp=n=>"Rp "+Math.round(n).toLocaleString("id-ID");
-let tenor=36;
+let tenor=36,pilih=-1;
 const hp=isi=>`<svg width="48" height="64" viewBox="0 0 48 64" aria-hidden="true"><rect x="6" y="2" width="36" height="60" rx="7" fill="#0b1a3a" stroke="#c9a227" stroke-width="2"/><rect x="10" y="8" width="28" height="46" rx="2" fill="#eef2fb"/>${isi}</svg>`;
 const retak='<path class="retak" d="M22 28L11 14M22 28L37 17M22 28L13 45M22 28L35 50M22 28L28 9" fill="none" stroke="#0b1a3a" stroke-width="1.6"/>';
 const ART=[retak,
@@ -129,9 +136,11 @@ function hitung(){
  $("pakai").textContent=ok?rp(a):"–";$("tanpa").textContent=ok?rp(b):"–";
  $("d1").innerHTML=ok?`TecProtec (1x): ${rp(prem(tenor))}<br>+ ${n} klaim × ${rp(h*.05)} (5%)`:"";
  $("d2").innerHTML=ok?rinci.join("<br>"):"";
+ tandai();
  const s=$("hemat"),maks=Math.max(a,b)||1;$("bp").style.width=a/maks*100+"%";$("bt").style.width=b/maks*100+"%";cancelAnimationFrame(raf);s.textContent=!ok?"Isi harga dan pilih minimal satu kerusakan.":b>a?"Lebih hemat "+rp(b-a)+" pakai TecProtec":"Untuk skenario ini selisihnya "+rp(a-b)+" lebih mahal; nilai TecProtec ada di proteksi untuk kejadian berikutnya.";
  s.style.cssText="font-weight:700;color:var("+(b>a?"--ok":"--mut")+")";
  if(b>a&&!matchMedia("(prefers-reduced-motion:reduce)").matches){let mulai;const jalan=t=>{mulai??=t;const k=Math.min(1,(t-mulai)/900);s.textContent="Lebih hemat "+rp((b-a)*k)+" pakai TecProtec";if(k<1)raf=requestAnimationFrame(jalan)};raf=requestAnimationFrame(jalan)}
+ document.querySelectorAll("#cek input").forEach(c=>c.checked=+c.value===tenor);
  const m=tenor/12;
  $("benefit").innerHTML=["<b>Unlimited Repair</b>: kerusakan fisik & cairan tidak disengaja",
  "Biaya layanan cuma 5% dari harga perangkat tiap perbaikan","Antar jemput gratis se-Indonesia","Garansi 90 hari setelah perbaikan","Berlaku di luar negeri hingga 60 hari",
@@ -141,13 +150,23 @@ function hitung(){
  m>1?"<b>Khusus smartphone:</b> sisa periode bisa ditransfer ke HP baru (S&K)":"",
  ff?"<b>Flagship Forever:</b> buyback dijamin 50% untuk upgrade iPhone, mulai bulan ke-7 s/d 12 bulan, biaya 5%":""].filter(Boolean).map(t=>"<li>"+t+"</li>").join("");
 }
-$("harga").oninput=e=>{const v=e.target.value.replace(/\D/g,"");e.target.value=v?rp(+v):"";hitung()};
+$("harga").oninput=e=>{pilih=-1;const v=e.target.value.replace(/\D/g,"");e.target.value=v?rp(+v):"";hitung()};
 $("tenor").onclick=e=>{const b=e.target.closest("button");if(b){tenor=+b.dataset.t;jml.forEach((x,k)=>{if(x)jml[k]=tenor/12});hitung()}};
+$("cek").onchange=e=>{tenor=+e.target.value;jml.forEach((x,k)=>{if(x)jml[k]=tenor/12});hitung()};
 ["ip18"].forEach(id=>$(id).onchange=hitung);hitung();
 
 let edit=false,cap="";
 const angka=v=>+String(v).replace(/\D/g,"");
-function tabel(){$("tabel").innerHTML="<tr><th>Band</th><th>Harga HP</th><th>12 bln</th><th>24 bln</th><th>36 bln</th></tr>"+BAND.map((r,i)=>{const min=i?BAND[i-1][0]+1:1000001,sel=(v,k)=>edit?`<input inputmode="numeric" data-r="${i}" data-k="${k}" value="${v}" aria-label="Band ${i+1} kolom ${k+1}">`:rp(v);return `<tr><th>${i+1}</th><td>${rp(min)} –<br>${sel(r[0],0)}</td>${[1,2,3].map(k=>`<td>${sel(r[k],k)}</td>`).join("")}</tr>`}).join("")}
+function tabel(){$("tabel").innerHTML="<tr><th>Band</th><th>Harga HP</th><th>12 bln</th><th>24 bln</th><th>36 bln</th></tr>"+BAND.map((r,i)=>{const min=i?BAND[i-1][0]+1:1000001,sel=(v,k)=>edit?`<input inputmode="numeric" data-r="${i}" data-k="${k}" value="${v}" aria-label="Band ${i+1} kolom ${k+1}">`:rp(v);return `<tr><th>${i+1}</th><td>${rp(min)} –<br>${sel(r[0],0)}</td>${[1,2,3].map(k=>`<td data-b="${i}" data-t="${k*12}" ${edit?"":'role="button" tabindex="0"'}>${sel(r[k],k)}</td>`).join("")}</tr>`}).join("");tandai()}
+
+function tandai(){const h=+$("harga").value.replace(/\D/g,""),i=h?(h>1e6?BAND.findIndex(b=>h<=b[0]):-1):pilih;$("tabel").dataset.baris=i;
+ document.querySelectorAll("#tabel td[data-t]").forEach(c=>c.classList.toggle("pilih",+c.dataset.b===i&&+c.dataset.t===tenor));
+ $("pilihan").innerHTML=i<0?"Tap band di tabel.":"Band "+(i+1)+[12,24,36].map(n=>{const v=BAND[i][n/12]+($("ip18").checked&&n==12?499000:0);return `<br><span style="${n==tenor?"background:#c9a227;border-radius:8px;padding:2px 8px":""}">${n} bln: ${rp(v)} ÷ ${n} = ${rp(v/n)}/bulan</span>`}).join("")}
+function pilihSel(e){const r=e.target.closest("tr");if(!r||!r.rowIndex||edit)return;const c=e.target.closest("td[data-t]");
+ pilih=r.rowIndex-1;if(c){tenor=+c.dataset.t;jml.forEach((x,k)=>{if(x)jml[k]=tenor/12})}
+ $("harga").value="";$("msgH").textContent="";hitung()}
+$("tabel").onclick=pilihSel;
+$("tabel").onkeydown=e=>{if(e.key=="Enter")pilihSel(e)};
 function modeEdit(v){edit=v;$("edit").textContent=v?"Batal":"✏️ Edit harga";$("pinH").hidden=$("simpanH").hidden=!v;tabel()}
 function pakaiHarga(h){if(!Array.isArray(h)||!h.length)return;BAND=h;if(!edit)tabel();hitung()}
 $("edit").onclick=()=>{$("msgH").textContent="";modeEdit(!edit);if(!edit)tampil()};
@@ -274,11 +293,12 @@ var d=U.closest("details");if(d)d.addEventListener("toggle",function(){if(d.open
 #tabel.masuk tr{animation:terbang .45s both}#tabel.masuk tr:nth-child(2n){animation-delay:.1s}#tabel.masuk tr:nth-child(3n){animation-delay:.18s}</style>
 <script>(function(){
 var T=document.getElementById("tabel"),B=document.getElementById("band"),N=document.getElementById("tenor"),n=0,w;
-function tandai(){var m=B.textContent.match(/^Band (\d+)/),b=N.querySelector("button.on"),k=b?b.dataset.t/12+1:0;
-[].forEach.call(T.rows,function(r,i){var p=!!m&&i==+m[1];r.classList.toggle("pilih",p);[].forEach.call(r.cells,function(c,j){c.classList.toggle("tn",p&&j==k)})})}
+function tandai(){var x=+T.dataset.baris,b=N.querySelector("button.on"),k=b?b.dataset.t/12+1:0;
+[].forEach.call(T.rows,function(r,i){var p=x>=0&&i==x+1;r.classList.toggle("pilih",p);[].forEach.call(r.cells,function(c,j){c.classList.toggle("tn",p&&j==k)})})}
 [T,B,N].forEach(function(e){new MutationObserver(tandai).observe(e,{childList:true,subtree:true})});tandai();
 var d=T.closest("details");d.addEventListener("toggle",function(){T.classList.toggle("masuk",d.open)});
 T.addEventListener("click",function(e){var h=e.target.closest("th");if(!h||h.textContent!="Band")return;clearTimeout(w);w=setTimeout(function(){n=0},1500);if(++n==5){n=0;document.getElementById("edit").click()}});
 })()</script>
 <script>(function(){var d=document.querySelector("#pasti details");if(d)d.addEventListener("toggle",function(){if(d.open)return;document.getElementById("materi").innerHTML="";[].forEach.call(document.getElementById("huruf").children,function(b){b.className=""})})})()</script>
+<style>#cek{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}#cek label{display:flex;justify-content:center;align-items:center;gap:6px;padding:11px 4px;border:2px solid #c9a227;border-radius:12px;font-weight:800;color:#12285a;cursor:pointer}#cek label:has(:checked){background:#12285a;color:#e8c95a}#cek input{width:18px;height:18px;accent-color:#c9a227}</style>
 </body></html>
