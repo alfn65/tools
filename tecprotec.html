@@ -42,9 +42,17 @@ header{border-bottom:5px solid #c9a227}header h1{color:#e8c95a}section{border-co
 .bar.t i{background:linear-gradient(90deg,#800f2f,#b8405e)}#tanpa{color:#800f2f}
 table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:right;white-space:nowrap}td input{width:92px;padding:5px}
 td[data-t]{cursor:pointer}td.pilih{background:#1c4fa0;color:#fff;font-weight:700;border-radius:8px;animation:klip 1s ease-in-out infinite}@keyframes klip{50%{background:#29a9e6}}
-</style></head><body><main>
+</style></head><body>
+<script src="config.js"></script><script src="auth.js"></script>
+<div id="survei" role="dialog" aria-modal="true" aria-labelledby="sq"><div>
+<h2 id="sq">Apakah customer sebelumnya pernah mengalami kerusakan?</h2>
+<p class="yt"><button type="button" id="sYa">Ya</button><button type="button" id="sTidak">Tidak</button></p>
+<div id="sPilih" hidden><small>Boleh pilih lebih dari satu:</small><label><input type="checkbox" value="Layar Pecah"> Layar Pecah</label><label><input type="checkbox" value="Baterai Kembung"> Baterai Kembung</label><label><input type="checkbox" value="Mesin Rusak"> Mesin Rusak</label><label><input type="checkbox" value="Mati Total"> Mati Total</label><label><input type="checkbox" value="Lainnya"> Lainnya</label><button type="button" id="sLanjut" disabled>Lanjut →</button></div>
+<button type="button" id="sBalik">⌂ Kembali</button></div></div>
+<style>#survei{position:fixed;inset:0;z-index:60;background:linear-gradient(160deg,#0b1a3a,#1f3c7d);overflow:auto;display:flex;padding:20px}#survei[hidden]{display:none}#survei>div{margin:auto;width:100%;max-width:420px;background:#fff;color:#111a30;border-radius:20px;border-top:5px solid #c9a227;padding:22px;text-align:center}#survei .yt{display:flex;gap:10px}#survei button{width:100%;margin-top:10px;font-weight:700;color:#12285a;border:2px solid #12285a;background:#fff}#survei .yt button.on,#sLanjut{background:#12285a!important;color:#fff!important}#sLanjut:disabled{opacity:.4}#survei label{display:block;text-align:left;border:1px solid #d9b640;border-radius:12px;padding:12px;margin-top:8px}#survei #sBalik{border:0;font-weight:400}</style>
+<main>
 <header><svg id="hero" width="90" height="120"></svg><h1>TecProtec</h1><div>HP jatuh? Tenang, perbaikan tanpa batas · by bolttech</div>
-<p><button id="pasang">📲 Install Aplikasi</button></p><small id="info" style="color:#fff"></small></header>
+</header>
 
 <section id="pasti"><h2>Apa itu PASTI?</h2><small>Tap hurufnya, Kak.</small><div id="huruf"></div><div id="materi" aria-live="polite"></div>
 <small>SPESIAL: <b>Flagship Forever</b>, buyback 50% untuk upgrade · khusus iPhone 18 Series.</small></section>
@@ -194,18 +202,8 @@ $("simpan").onclick=async()=>{const F=[...$("foto").files],m=$("msg");if(!API||!
  $("simpan").disabled=false};
 tampil();
 
-let janji;const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1),tombol=$("pasang");
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
-if(matchMedia("(display-mode: standalone)").matches||navigator.standalone)tombol.hidden=true;
-const ingat=v=>{try{v?localStorage.setItem("tp-pasang","1"):localStorage.removeItem("tp-pasang")}catch(e){}};
-try{if(localStorage.getItem("tp-pasang"))tombol.hidden=true}catch(e){}
-addEventListener("beforeinstallprompt",e=>{e.preventDefault();janji=e;ingat(false);tombol.hidden=false});
-addEventListener("appinstalled",()=>{ingat(true);tombol.hidden=true;$("info").textContent="Aplikasi terpasang."});
-tombol.onclick=()=>{if(janji){janji.prompt();janji=null;return}
- if(ios)$("info").textContent="iPhone: tap tombol Share, lalu 'Add to Home Screen' (Tambah ke Layar Utama).";
- else if(/Android/.test(ua)&&(!/Chrome/.test(ua)||/; wv\)|SamsungBrowser|OPR|FBAN|Instagram|Line\//.test(ua))){$("info").textContent="Membuka di Chrome, lalu tap Install lagi.";location.href="intent://"+location.host+location.pathname+"#Intent;scheme=https;package=com.android.chrome;end"}
- else $("info").textContent="Buka menu browser (⋮) lalu pilih Install aplikasi. Kalau tidak ada, buka link ini di Chrome.";};
-</script><style>@view-transition{navigation:auto}#keHome{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:45;background:#12285a;color:#fff;border:2px solid #d9b640;border-radius:99px;padding:11px 18px;font:700 14px system-ui,sans-serif;box-shadow:0 6px 18px #0005;cursor:pointer;width:auto}body{padding-bottom:80px}#installAppBtn,#pasang,#info{display:none!important}</style>
+</script><style>@view-transition{navigation:auto}#keHome{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:45;background:#12285a;color:#fff;border:2px solid #d9b640;border-radius:99px;padding:11px 18px;font:700 14px system-ui,sans-serif;box-shadow:0 6px 18px #0005;cursor:pointer;width:auto}body{padding-bottom:80px}</style>
 <button type="button" id="keHome">⌂ Home</button>
 <script>document.getElementById("keHome").onclick=function(){var dari;try{dari=sessionStorage.getItem("dariHome")}catch(e){}if(dari&&history.length>1)history.back();else location.replace("./")}</script>
 <style>section summary{cursor:pointer;display:flex;justify-content:space-between;gap:8px;align-items:center;list-style:none}section summary::-webkit-details-marker{display:none}section summary::after{content:"▼";font-size:12px;color:#c9a227}section details[open]>summary::after{content:"▲"}section summary h2{margin:0}section details[open]>summary{margin-bottom:10px}</style><script>document.querySelectorAll("main section").forEach(function(s,i){if(s.querySelector(":scope>details"))return;var h=s.querySelector("h2"),d=document.createElement("details"),m=document.createElement("summary");d.open=!i;m.append(h);d.append(m,...s.childNodes);s.append(d)})</script>
@@ -310,4 +308,17 @@ T.addEventListener("click",function(e){var h=e.target.closest("th");if(!h||h.tex
 <style>#cek{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}#cek label{display:flex;justify-content:center;align-items:center;gap:6px;padding:11px 4px;border:2px solid #c9a227;border-radius:12px;font-weight:800;color:#12285a;cursor:pointer}#cek label:has(:checked){background:#12285a;color:#e8c95a}#cek input{width:18px;height:18px;accent-color:#c9a227}</style>
 <style>#list{grid-template-columns:repeat(var(--k,2),minmax(0,1fr))}#list.kecil{gap:7px}#list.kecil b,#list.kecil p{display:none}#list.kecil img{border-radius:8px}
 #ket2{position:absolute;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top,0px));color:#fff;text-align:center;font-weight:700;pointer-events:none;text-shadow:0 1px 4px #000}</style>
+<script>(function(){const g=id=>document.getElementById(id),K="tp-survei",box=g("survei");
+const baca=()=>{try{return JSON.parse(localStorage.getItem(K))||[]}catch(e){return[]}},tulis=a=>{try{localStorage.setItem(K,JSON.stringify(a))}catch(e){}};
+let antre=baca(),sibuk=false;
+async function kirim(){if(sibuk||!window.API_URL)return;sibuk=true;
+ try{while(antre.length){const r=await(await fetch(window.API_URL,{method:"POST",keepalive:true,body:JSON.stringify(antre[0])})).json();if(!r.ok)break;antre.shift();tulis(antre)}}catch(e){}sibuk=false}
+function selesai(jawab,rusak){antre.push({app:"tec",action:"survei",waktu:Date.now(),jawab:jawab,rusak:rusak,nama:(window.tpUser||{}).nama,telp:(window.tpUser||{}).telp});tulis(antre);box.hidden=true;scrollTo(0,0);kirim()}
+const pilih=()=>[...box.querySelectorAll("input:checked")].map(c=>c.value);
+g("sYa").onclick=()=>{g("sPilih").hidden=false;g("sYa").className="on"};
+g("sTidak").onclick=()=>selesai("Tidak",[]);
+g("sPilih").onchange=()=>{g("sLanjut").disabled=!pilih().length};
+g("sLanjut").onclick=()=>selesai("Ya",pilih());
+g("sBalik").onclick=()=>{const h=g("keHome");h?h.click():location.replace("./")};
+addEventListener("online",kirim);kirim()})();</script>
 </body></html>
