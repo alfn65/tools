@@ -221,8 +221,10 @@ tombol.onclick=()=>{if(janji){janji.prompt();janji=null;return}
 var Z=document.getElementById("zoom"),I=Z.querySelector("img"),P=new Map,s=1,x=0,y=0,geser=0,tap=0;
 function pasang(){s=Math.max(1,Math.min(5,s));var mx=innerWidth*(s-1)/2,my=innerHeight*(s-1)/2;x=Math.max(-mx,Math.min(mx,x));y=Math.max(-my,Math.min(my,y));I.style.transform="translate("+x+"px,"+y+"px) scale("+s+")"}
 function skala(n){var l=s;s=Math.max(1,Math.min(5,n));x*=s/l;y*=s/l;pasang()}
-function tutup(){Z.hidden=true;P.clear();I.removeAttribute("src")}
-document.getElementById("list").addEventListener("click",function(e){if(e.target.tagName!="IMG")return;I.src=e.target.src;I.src=e.target.src.replace("sz=w800","sz=w2000");s=1;x=y=0;pasang();Z.hidden=false});
+function sembunyi(){Z.hidden=true;P.clear();I.removeAttribute("src")}
+function tutup(){if(history.state&&history.state.zoom)history.back();else sembunyi()}
+addEventListener("popstate",sembunyi);
+document.getElementById("list").addEventListener("click",function(e){if(e.target.tagName!="IMG")return;I.src=e.target.src;I.src=e.target.src.replace("sz=w800","sz=w2000");s=1;x=y=0;pasang();Z.hidden=false;history.pushState({zoom:1},"")});
 Z.addEventListener("click",function(e){var z=e.target.dataset.z;if(z=="x")tutup();else if(z)skala(z=="+"?s*1.5:s/1.5)});
 I.addEventListener("pointerdown",function(e){I.setPointerCapture(e.pointerId);P.set(e.pointerId,[e.clientX,e.clientY]);if(P.size==1)geser=0});
 I.addEventListener("pointermove",function(e){var a=P.get(e.pointerId);if(!a)return;var dx=e.clientX-a[0],dy=e.clientY-a[1];
