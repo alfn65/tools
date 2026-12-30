@@ -1,0 +1,35 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Tools Jualan</title>
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#12285a">
+<style>
+@view-transition{navigation:auto}*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font:15px/1.5 system-ui,sans-serif;color:#111a30;background:linear-gradient(180deg,#0b1a3a 0,#1f3c7d 270px,#fff 270px)}
+main{max-width:520px;margin:auto;padding:calc(32px + env(safe-area-inset-top,0px)) 18px 30px}
+header{text-align:center;color:#fff;margin-bottom:26px}h1{margin:6px 0 0;color:#e8c95a;font-size:28px}header img{width:76px;border-radius:20px;animation:apung 3s ease-in-out infinite}
+.k{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid #e6dcc0;border-top:4px solid var(--c);border-radius:20px;padding:20px;margin:16px 0;text-decoration:none;color:inherit;box-shadow:0 12px 30px #12285a26;animation:masuk .6s both;transition:transform .15s}
+.k:nth-of-type(2){animation-delay:.12s}.k:active{transform:scale(.97)}
+.i{flex:none;width:60px;height:60px;border-radius:18px;background:var(--c);display:grid;place-items:center;font-size:30px}
+.k b{font-size:18px;display:block}.k small{color:#55607a}.k em{margin-left:auto;font-style:normal;font-size:26px;color:var(--c);animation:geser 1.4s ease-in-out infinite}
+button{display:block;margin:24px auto 8px;background:#12285a;color:#fff;border:2px solid #d9b640;border-radius:99px;padding:12px 24px;font:700 15px system-ui,sans-serif}
+p{text-align:center;color:#55607a;font-size:13px}
+@keyframes masuk{from{opacity:0;transform:translateY(24px)}}@keyframes apung{50%{transform:translateY(-7px)}}@keyframes geser{50%{transform:translateX(5px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body><main>
+<header><img src="icon-192.png" alt=""><h1>Tools Jualan</h1><div>Mau push apa hari ini?</div></header>
+<a class="k" href="tecprotec.html" style="--c:#12285a"><span class="i">🛡️</span><span><b>TecProtec</b><small>Harga per band, simulasi klaim, testimoni</small></span><em>›</em></a>
+<a class="k" href="operator.html" style="--c:#d97706"><span class="i">📶</span><span><b>Kalkulator Operator</b><small>Bundling IM3 Platinum, XL PRIO, cashback POS</small></span><em>›</em></a>
+<button id="pasang">📲 Install Aplikasi</button><p id="info"></p>
+</main><script>
+document.querySelectorAll(".k").forEach(a=>a.addEventListener("click",()=>{try{sessionStorage.setItem("dariHome","1")}catch(e){}}));
+const $=id=>document.getElementById(id),ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1),tombol=$("pasang");
+const ingat=v=>{try{v?localStorage.setItem("tp-pasang","1"):localStorage.removeItem("tp-pasang")}catch(e){}};
+let janji;
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+try{if(localStorage.getItem("tp-pasang"))tombol.hidden=true}catch(e){}
+if(matchMedia("(display-mode: standalone)").matches||navigator.standalone)tombol.style.display="none";
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();janji=e;ingat(false);tombol.hidden=false});
+addEventListener("appinstalled",()=>{ingat(true);tombol.hidden=true;$("info").textContent="Aplikasi terpasang."});
+tombol.onclick=()=>{if(janji){janji.prompt();janji=null;return}
+ if(ios)$("info").textContent="iPhone: tap Share, lalu 'Add to Home Screen'.";
+ else if(/Android/.test(ua)&&(!/Chrome/.test(ua)||/; wv\)|SamsungBrowser|OPR|FBAN|Instagram|Line\//.test(ua))){$("info").textContent="Membuka di Chrome, lalu tap Install lagi.";location.href="intent://"+location.host+location.pathname+"#Intent;scheme=https;package=com.android.chrome;end"}
+ else $("info").textContent="Buka menu browser (⋮) lalu pilih Install aplikasi."};
+</script></body></html>

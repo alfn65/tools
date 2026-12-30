@@ -1,0 +1,2059 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Kalkulator Hitungan Operator - IM3 Platinum & XL PRIO</title>
+    <script src="config.js"></script>
+
+    <!-- PWA & Mobile Home Screen Meta Tags -->
+    <meta name="theme-color" content="#d97706" id="metaThemeColor">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Hitung Operator">
+    <meta name="description" content="Kalkulator simulasi bundling HP + paket IM3 Platinum, XL PRIO, dan hitung cashback POS.">
+
+    <!-- Inline App Icon (SVG Data URI) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%23ea580c'/%3E%3Crect x='36' y='28' width='120' height='136' rx='18' fill='%23ffffff'/%3E%3Crect x='50' y='44' width='92' height='32' rx='8' fill='%23fed7aa'/%3E%3Ccircle cx='66' cy='100' r='10' fill='%23ea580c'/%3E%3Ccircle cx='96' cy='100' r='10' fill='%23ea580c'/%3E%3Ccircle cx='126' cy='100' r='10' fill='%23ea580c'/%3E%3Ccircle cx='66' cy='132' r='10' fill='%23ea580c'/%3E%3Ccircle cx='96' cy='132' r='10' fill='%23ea580c'/%3E%3Crect x='116' y='122' width='20' height='20' rx='6' fill='%2310b981'/%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%23ea580c'/%3E%3Crect x='36' y='28' width='120' height='136' rx='18' fill='%23ffffff'/%3E%3Crect x='50' y='44' width='92' height='32' rx='8' fill='%23fed7aa'/%3E%3Ccircle cx='66' cy='100' r='10' fill='%23ea580c'/%3E%3Ccircle cx='96' cy='100' r='10' fill='%23ea580c'/%3E%3Ccircle cx='126' cy='100' r='10' fill='%23ea580c'/%3E%3Ccircle cx='66' cy='132' r='10' fill='%23ea580c'/%3E%3Ccircle cx='96' cy='132' r='10' fill='%23ea580c'/%3E%3Crect x='116' y='122' width='20' height='20' rx='6' fill='%2310b981'/%3E%3C/svg%3E">
+
+    <!-- Inline Web App Manifest -->
+    <link rel="manifest" id="pwaManifest">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        input[type=number]::-webkit-inner-spin-button,
+        input[type=number]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .theme-transition {
+            transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+        }
+        @keyframes slideUpFade {
+            0% { opacity: 0; transform: translate(-50%, 16px); }
+            15% { opacity: 1; transform: translate(-50%, 0); }
+            85% { opacity: 1; transform: translate(-50%, 0); }
+            100% { opacity: 0; transform: translate(-50%, -8px); }
+        }
+        .toast-animate {
+            animation: slideUpFade 2.6s ease forwards;
+        }
+        @keyframes surprisePop {
+            0% { opacity: 0; transform: scale(0.45) translateY(10px); filter: blur(4px); }
+            55% { opacity: 1; transform: scale(1.1) translateY(-3px); filter: blur(0); }
+            78% { transform: scale(0.96) translateY(1px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .surprise-pop {
+            animation: surprisePop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+        @keyframes confettiBurst {
+            0% { transform: translate(0, 0) scale(1) rotate(0deg); opacity: 1; }
+            100% { transform: translate(var(--tx), var(--ty)) scale(0.4) rotate(var(--rot)); opacity: 0; }
+        }
+        .confetti-piece {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            border-radius: 3px;
+            animation: confettiBurst 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header id="appHeader" class="bg-gradient-to-r from-amber-600 via-orange-600 to-amber-700 text-white shadow-md theme-transition sticky top-0 z-30">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-white/15 backdrop-blur-sm flex items-center justify-center border border-white/25 shrink-0">
+                    <i data-lucide="calculator" class="w-5 h-5 text-white"></i>
+                </div>
+                <div class="min-w-0">
+                    <h1 class="text-base sm:text-xl font-bold leading-tight tracking-tight truncate">Kalkulator Hitungan Operator</h1>
+                    <p class="text-[11px] sm:text-xs text-white/85 font-medium truncate" id="headerSubtitle">IM3 Platinum · Simulasi Bundling HP + Paket</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 shrink-0">
+                <!-- Install App Button -->
+                <button type="button" onclick="installApp()" id="installAppBtn"
+                    class="flex items-center gap-1.5 bg-white text-slate-900 hover:bg-slate-100 active:scale-95 px-3 py-2 rounded-xl text-xs font-extrabold shadow-sm transition cursor-pointer">
+                    <i data-lucide="download" class="w-3.5 h-3.5 text-emerald-600"></i>
+                    <span>Install App</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-7 space-y-5">
+
+        <!-- 1. Operator Selector Tabs (4 Tabs including Hitung Cashback) -->
+        <div class="bg-white rounded-2xl p-2 shadow-sm border border-slate-200/80 grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+            <button type="button" onclick="setOperator('im3')" id="tab-im3"
+                class="operator-tab flex items-center justify-center gap-1.5 sm:gap-2 py-2.5 px-2 sm:px-3 rounded-xl text-xs sm:text-sm font-bold theme-transition cursor-pointer">
+                <i data-lucide="crown" class="w-4 h-4 shrink-0"></i>
+                <span class="truncate">IM3 Platinum</span>
+            </button>
+            <button type="button" onclick="setOperator('xl')" id="tab-xl"
+                class="operator-tab flex items-center justify-center gap-1.5 sm:gap-2 py-2.5 px-2 sm:px-3 rounded-xl text-xs sm:text-sm font-bold theme-transition cursor-pointer">
+                <i data-lucide="zap" class="w-4 h-4 shrink-0"></i>
+                <span class="truncate">XL PRIO</span>
+            </button>
+            <button type="button" onclick="setOperator('manual')" id="tab-manual"
+                class="operator-tab flex items-center justify-center gap-1.5 sm:gap-2 py-2.5 px-2 sm:px-3 rounded-xl text-xs sm:text-sm font-bold theme-transition cursor-pointer">
+                <i data-lucide="sliders-horizontal" class="w-4 h-4 shrink-0"></i>
+                <span class="truncate">Manual</span>
+            </button>
+            <button type="button" onclick="setOperator('cashback')" id="tab-cashback"
+                class="operator-tab flex items-center justify-center gap-1.5 sm:gap-2 py-2.5 px-2 sm:px-3 rounded-xl text-xs sm:text-sm font-bold theme-transition cursor-pointer">
+                <i data-lucide="badge-percent" class="w-4 h-4 shrink-0"></i>
+                <span class="truncate">Hitung Cashback</span>
+            </button>
+        </div>
+
+        <!-- VIEW A: KALKULATOR BUNDLING HP + PAKET -->
+        <div id="bundlingView" class="space-y-5 max-w-4xl mx-auto w-full">
+
+            <!-- 1. PILIH PAKET (PALING ATAS) -->
+                <!-- Package Selection Area -->
+                <div class="bg-white rounded-2xl p-4 sm:p-6 shadow-sm border border-slate-200/80 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h2 class="text-sm sm:text-base font-bold text-slate-800 flex items-center gap-2">
+                            <i data-lucide="package" class="w-4 h-4 text-slate-500"></i>
+                            <span id="packageSectionTitle">Pilih Paket IM3 Platinum</span>
+                        </h2>
+                        <!-- PPN 11% Toggle -->
+                        <label id="ppnToggleLabel" class="inline-flex items-center gap-2.5 cursor-not-allowed opacity-90 select-none bg-slate-50 border border-slate-200 rounded-full px-3 py-1.5">
+                            <span class="text-xs font-semibold text-slate-700 flex items-center gap-1">
+                                <i data-lucide="lock" id="ppnLockIcon" class="w-3 h-3 text-slate-500"></i>
+                                <span>Sertakan PPN 11%</span>
+                            </span>
+                            <div class="relative">
+                                <input type="checkbox" id="ppnToggle" checked disabled class="sr-only peer" onchange="calculateAll()">
+                                <div class="w-9 h-5 bg-slate-300 rounded-full peer peer-checked:bg-emerald-500 transition-colors"></div>
+                                <div class="absolute left-0.5 top-0.5 w-4 h-4 bg-white rounded-full shadow transition-transform peer-checked:translate-x-4"></div>
+                            </div>
+                        </label>
+                    </div>
+
+                    <!-- Dynamic Package Cards Grid -->
+                    <div id="packageGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <!-- Rendered via JS -->
+                    </div>
+
+                    <!-- Manual Price Input -->
+                    <div id="manualInputArea" class="hidden space-y-3 pt-1">
+                        <div>
+                            <label for="manualPackageName" class="block text-xs font-semibold text-slate-600 mb-1.5">Nama Paket (Opsional)</label>
+                            <input type="text" id="manualPackageName" value="Paket Kustom" placeholder="Contoh: Paket Pascabayar 150K"
+                                class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:bg-white transition theme-ring">
+                        </div>
+                        <div>
+                            <label for="manualPackagePrice" class="block text-xs font-semibold text-slate-600 mb-1.5">Harga Paket / Bulan (Sebelum PPN)</label>
+                            <div class="relative">
+                                <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 font-semibold text-sm">Rp</span>
+                                <input type="text" id="manualPackagePrice" inputmode="numeric" value="200.000" placeholder="0"
+                                    class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-base font-bold text-slate-800 focus:outline-none focus:ring-2 focus:bg-white transition theme-ring">
+                            </div>
+                            <p class="text-[11px] text-slate-500 mt-1.5">PPN 11% akan ditambahkan otomatis jika tombol "Sertakan PPN 11%" aktif.</p>
+                        </div>
+                    </div>
+
+                    <!-- Warning XL -->
+                    <div id="xlUnavailableAlert" class="hidden bg-amber-50 border border-amber-200 text-amber-800 rounded-xl p-3 text-xs flex items-start gap-2">
+                        <i data-lucide="alert-triangle" class="w-4 h-4 shrink-0 mt-0.5 text-amber-600"></i>
+                        <span id="xlUnavailableText">Paket ini tidak tersedia untuk tenor yang dipilih. Perhitungan menggunakan harga bulanan reguler sebagai referensi.</span>
+                    </div>
+                </div>
+
+            <!-- 2. DATA HARGA HP & TENOR -->
+                <!-- Input Harga HP, Cashback, Tenor -->
+                <div class="bg-white rounded-2xl p-4 sm:p-6 shadow-sm border border-slate-200/80 space-y-5">
+                    <div class="flex items-center justify-between">
+                        <h2 class="text-sm sm:text-base font-bold text-slate-800 flex items-center gap-2">
+                            <i data-lucide="smartphone" class="w-4 h-4 text-slate-500"></i>
+                            Data Harga HP & Tenor
+                        </h2>
+                        <button type="button" onclick="resetDefaults()" class="text-xs font-medium text-slate-500 hover:text-slate-800 flex items-center gap-1 transition cursor-pointer">
+                            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                            Reset Contoh
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <!-- Harga HP -->
+                        <div>
+                            <label for="hargaHpInput" class="block text-xs font-semibold text-slate-600 mb-1.5">Harga HP (Rp)</label>
+                            <div class="relative">
+                                <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 font-semibold text-sm">Rp</span>
+                                <input type="text" id="hargaHpInput" inputmode="numeric" placeholder="0"
+                                    class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-base font-bold text-slate-800 focus:outline-none focus:ring-2 focus:bg-white transition theme-ring">
+                            </div>
+                        </div>
+
+                        <!-- Cashback -->
+                        <div>
+                            <label for="cashbackInput" class="block text-xs font-semibold text-slate-600 mb-1.5">Cashback (Rp)</label>
+                            <div class="relative">
+                                <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 font-semibold text-sm">Rp</span>
+                                <input type="text" id="cashbackInput" inputmode="numeric" placeholder="0"
+                                    class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-base font-bold text-emerald-700 focus:outline-none focus:ring-2 focus:bg-white transition theme-ring">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Harga HP Setelah Cashback mini banner -->
+                    <div class="flex items-center justify-between bg-slate-50 border border-slate-200/80 rounded-xl px-4 py-2.5 text-sm">
+                        <span class="text-slate-600 font-medium" id="miniNetHpLabel">Harga HP Setelah Cashback</span>
+                        <span id="miniNetHpPrice" class="font-extrabold text-slate-900">Rp 1.699.000</span>
+                    </div>
+
+                    <!-- Tenor Selection -->
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <label class="text-xs font-semibold text-slate-600">Pilih Tenor (Bulan)</label>
+                            <span id="tenorHelper" class="text-[11px] font-medium text-slate-500">Cicilan HP dibagi rata per bulan</span>
+                        </div>
+                        <div class="grid grid-cols-4 gap-2">
+                            <button type="button" onclick="setTenor(3)" data-tenor="3"
+                                class="tenor-btn py-2.5 rounded-xl text-sm font-bold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 theme-transition cursor-pointer">
+                                3 Bln
+                            </button>
+                            <button type="button" onclick="setTenor(6)" data-tenor="6"
+                                class="tenor-btn py-2.5 rounded-xl text-sm font-bold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 theme-transition cursor-pointer">
+                                6 Bln
+                            </button>
+                            <button type="button" onclick="setTenor(12)" data-tenor="12"
+                                class="tenor-btn py-2.5 rounded-xl text-sm font-bold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 theme-transition cursor-pointer">
+                                12 Bln
+                            </button>
+                            <button type="button" onclick="setTenor(24)" data-tenor="24"
+                                class="tenor-btn py-2.5 rounded-xl text-sm font-bold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 theme-transition cursor-pointer">
+                                24 Bln
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            <!-- 3. TOTAL BAYAR / BULAN -->
+                <!-- Main Summary Card -->
+                <div class="bg-white rounded-2xl shadow-md border border-slate-200/90 overflow-hidden">
+                    <div id="summaryBanner" class="bg-gradient-to-br from-amber-500 via-orange-600 to-amber-700 text-white p-5 sm:p-6 theme-transition">
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="text-xs font-semibold uppercase tracking-wider text-white/85">Total Bayar / Bulan</span>
+                            <span id="summaryBadge" class="text-[11px] font-bold bg-white/20 backdrop-blur-sm px-2.5 py-0.5 rounded-full border border-white/25">
+                                HP + Paket (+PPN)
+                            </span>
+                        </div>
+                        <div class="my-1">
+                            <button type="button" onclick="toggleTotalPerMonth()" id="toggleMonthlyBtn"
+                                class="w-full py-3 px-4 rounded-xl bg-white/20 hover:bg-white/30 active:scale-[0.99] border border-white/30 backdrop-blur-sm text-white font-extrabold text-sm sm:text-base flex items-center justify-center transition cursor-pointer tracking-wide">
+                                HP + PAKET PERBULAN
+                            </button>
+                            <div id="totalPerMonthBox" onclick="toggleTotalPerMonth()" title="Klik untuk kembali ke tombol"
+                                class="hidden flex items-baseline gap-1.5 cursor-pointer py-1 select-none">
+                                <span id="totalPerMonthDisplay" class="text-3xl sm:text-4xl font-extrabold tracking-tight">Rp 363.583</span>
+                                <span class="text-sm font-medium text-white/85">/bln</span>
+                            </div>
+                        </div>
+                        <div class="mt-3 pt-3 border-t border-white/20 flex items-center justify-between text-xs text-white/90">
+                            <span id="selectedPackageLabel" class="font-semibold truncate pr-2">IM3 Platinum VIP 400 GB</span>
+                            <span id="selectedTenorLabel" class="font-bold shrink-0">Tenor 12 Bulan</span>
+                        </div>
+                    </div>
+
+                    <div class="p-4 sm:p-6 space-y-2.5 text-xs sm:text-sm">
+                        <div class="flex justify-between items-center gap-2 text-slate-600">
+                            <span class="font-medium" id="labelHargaHpAwal">Harga HP Awal</span>
+                            <span id="resHargaHp" class="font-bold text-slate-900 tabular-nums whitespace-nowrap">Rp 2.999.000</span>
+                        </div>
+                        <div class="flex justify-between items-center gap-2 text-slate-600">
+                            <span class="font-medium">Cashback</span>
+                            <span id="resCashback" class="font-bold text-emerald-600 tabular-nums whitespace-nowrap">- Rp 1.300.000</span>
+                        </div>
+                        <div class="flex justify-between items-center gap-2 pt-2 border-t border-dashed border-slate-200">
+                            <span class="font-bold text-slate-800" id="labelHargaHpNet">Harga HP Setelah Cashback</span>
+                            <span id="resNetHp" class="font-extrabold text-slate-900 text-sm sm:text-base tabular-nums whitespace-nowrap">Rp 1.699.000</span>
+                        </div>
+
+                        <div class="bg-slate-50 rounded-xl p-3 sm:p-4 space-y-2 border border-slate-200/80">
+                            <div class="flex justify-between items-center gap-2">
+                                <span class="font-bold text-slate-800" id="labelCicilanHp">Cicilan HP / Bulan (<span id="resTenorNum">12</span> bln)</span>
+                                <span id="resCicilanHp" class="font-extrabold text-slate-900 text-sm sm:text-base tabular-nums whitespace-nowrap">Rp 141.583</span>
+                            </div>
+                            <div class="flex justify-between items-center gap-2">
+                                <span class="text-slate-600 font-medium">Harga Paket (Sebelum PPN)</span>
+                                <span id="resPaketBase" class="font-bold text-slate-800 tabular-nums whitespace-nowrap">Rp 200.000</span>
+                            </div>
+                            <div class="flex justify-between items-center gap-2" id="ppnRow">
+                                <span class="text-slate-600 font-medium">PPN 11%</span>
+                                <span id="resPpnNominal" class="font-bold text-amber-700 tabular-nums whitespace-nowrap">+ Rp 22.000</span>
+                            </div>
+                            <div class="flex justify-between items-center gap-2 pt-2 border-t border-slate-200/80">
+                                <span class="font-bold text-slate-800" id="resPaketFinalLabel">Harga Paket (+ PPN 11%)</span>
+                                <span id="resPaketFinal" class="font-extrabold text-slate-900 text-sm sm:text-base tabular-nums whitespace-nowrap">Rp 222.000</span>
+                            </div>
+                        </div>
+
+                        <!-- Total Selama Tenor (Hidden by Default dengan Tombol Toggle) -->
+                        <div class="pt-2 border-t border-slate-200 space-y-2">
+                            <button type="button" onclick="toggleTotalKeseluruhan()" id="toggleTotalBtn"
+                                class="w-full py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-slate-700 font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition cursor-pointer">
+                                <i data-lucide="eye" id="toggleTotalIcon" class="w-4 h-4"></i>
+                                <span id="toggleTotalBtnText">Lihat Lock Limit</span>
+                            </button>
+
+                            <div id="totalKeseluruhanBox" class="hidden flex justify-between items-center gap-2 bg-slate-50 border border-slate-200/80 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm">
+                                <span class="text-slate-700 font-semibold">Lock Limit (<span id="resTenorTotalNum">12</span> Bulan)</span>
+                                <span id="resTotalKeseluruhan" class="font-extrabold text-slate-900 text-sm sm:text-base tabular-nums whitespace-nowrap">Rp 4.363.000</span>
+                            </div>
+                        </div>
+
+                        <!-- Copy to WhatsApp Button -->
+                        <button type="button" onclick="copyToWhatsApp()" id="copyBtn"
+                            class="w-full mt-2 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm transition cursor-pointer">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                            <span>Salin Rincian untuk WhatsApp</span>
+                        </button>
+                    </div>
+                </div>
+
+            <!-- 4. DETAIL BENEFIT PAKET -->
+                <!-- Detail Benefit Paket Card -->
+                <div id="benefitCard" class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 space-y-3.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <h3 class="text-sm font-bold text-slate-800 flex items-center gap-2">
+                            <i data-lucide="sparkles" class="w-4 h-4 text-amber-500" id="benefitIcon"></i>
+                            Detail Benefit Paket
+                        </h3>
+                        <span id="benefitBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">
+                            400 GB Total
+                        </span>
+                    </div>
+
+                    <div id="benefitContent" class="grid grid-cols-1 gap-2 text-xs sm:text-sm">
+                        <!-- Rendered via JS -->
+                    </div>
+                    <div id="coverageAreaAction" class="hidden pt-1">
+                        <!-- Rendered via JS -->
+                    </div>
+                </div>
+
+        </div>
+
+        <!-- VIEW B: HITUNG CASHBACK (POS PROMO) -->
+        <div id="cashbackView" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+            <!-- LEFT: Input Cashback Calculator -->
+            <div class="lg:col-span-7 space-y-5">
+                <div class="bg-white rounded-2xl p-4 sm:p-6 shadow-sm border border-slate-200/80 space-y-5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h2 class="text-sm sm:text-base font-bold text-slate-800 flex items-center gap-2">
+                            <i data-lucide="badge-percent" class="w-4 h-4 text-emerald-600"></i>
+                            Hitung Cashback dari Harga Promo POS
+                        </h2>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button type="button" onclick="openPosEditorModal()"
+                                class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white px-3 py-1.5 rounded-full text-xs font-bold shadow-sm transition cursor-pointer">
+                                <i data-lucide="settings-2" class="w-3.5 h-3.5"></i>
+                                <span>Atur Harga POS</span>
+                            </button>
+                            <!-- PPN 11% Toggle for Cashback Tab -->
+                        <label id="cbPpnToggleLabel" class="inline-flex items-center gap-2.5 cursor-not-allowed opacity-90 select-none bg-slate-50 border border-slate-200 rounded-full px-3 py-1.5">
+                            <span class="text-xs font-semibold text-slate-700 flex items-center gap-1">
+                                <i data-lucide="lock" id="cbPpnLockIcon" class="w-3 h-3 text-slate-500"></i>
+                                <span>Sertakan PPN 11%</span>
+                            </span>
+                            <div class="relative">
+                                <input type="checkbox" id="cbPpnToggle" checked disabled class="sr-only peer" onchange="calculateCashback()">
+                                <div class="w-9 h-5 bg-slate-300 rounded-full peer peer-checked:bg-emerald-500 transition-colors"></div>
+                                <div class="absolute left-0.5 top-0.5 w-4 h-4 bg-white rounded-full shadow transition-transform peer-checked:translate-x-4"></div>
+                            </div>
+                        </label>
+                        </div>
+                    </div>
+
+                    <!-- Rumus visual -->
+                    <div class="bg-emerald-50/70 border border-emerald-200/80 rounded-xl p-3.5 text-xs text-emerald-900">
+                        <div class="font-bold mb-1 flex items-center gap-1.5">
+                            <i data-lucide="info" class="w-3.5 h-3.5 text-emerald-600"></i>
+                            Rumus Perhitungan:
+                        </div>
+                        <p class="leading-relaxed" id="cbFormulaText">
+                            <span class="font-semibold">Cashback</span> = (Harga Normal Paket + PPN 11%) × Tenor − Harga Promo di POS
+                        </p>
+                    </div>
+
+                    <!-- Pilih Preset Paket Normal -->
+                    <div>
+                        <label for="cbPackagePreset" class="block text-xs font-semibold text-slate-600 mb-1.5">Pilih Paket Normal (Opsional / Input Manual)</label>
+                        <select id="cbPackagePreset" onchange="onCbPresetChange()"
+                            class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/40 focus:border-emerald-500 transition cursor-pointer">
+                            <option value="custom" data-op="manual" data-id="">— Input Harga Normal Manual —</option>
+                            <optgroup label="IM3 Platinum">
+                                <option value="80000" data-op="im3" data-id="im3-35">IM3 Platinum 35 GB — Rp 80.000/bln</option>
+                                <option value="100000" data-op="im3" data-id="im3-90">IM3 Platinum 90 GB — Rp 100.000/bln</option>
+                                <option value="150000" data-op="im3" data-id="im3-175">IM3 Platinum VIP 175 GB — Rp 150.000/bln</option>
+                                <option value="170000" data-op="im3" data-id="im3-275">IM3 Platinum VIP 275 GB — Rp 170.000/bln</option>
+                                <option value="200000" data-op="im3" data-id="im3-400" selected>IM3 Platinum VIP 400 GB — Rp 200.000/bln</option>
+                                <option value="300000" data-op="im3" data-id="im3-600">IM3 Platinum VIP 600 GB — Rp 300.000/bln</option>
+                                <option value="500000" data-op="im3" data-id="im3-1000">IM3 Platinum VIP 1000 GB — Rp 500.000/bln</option>
+                            </optgroup>
+                            <optgroup label="XL PRIO (Harga Normal Bulanan)">
+                                <option value="60000" data-op="xl" data-id="xl-60">XL PRIO 60K — Rp 60.000/bln</option>
+                                <option value="100000" data-op="xl" data-id="xl-100">XL PRIO 100K — Rp 100.000/bln</option>
+                                <option value="150000" data-op="xl" data-id="xl-150">XL PRIO 150K — Rp 150.000/bln</option>
+                                <option value="200000" data-op="xl" data-id="xl-ultra">XL PRIO Ultra 5G+ — Rp 200.000/bln</option>
+                            </optgroup>
+                        </select>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <!-- Harga Normal Paket / bln -->
+                        <div>
+                            <label for="cbNormalPriceInput" class="block text-xs font-semibold text-slate-600 mb-1.5">Harga Normal Paket / Bln (sblm PPN)</label>
+                            <div class="relative">
+                                <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 font-semibold text-sm">Rp</span>
+                                <input type="text" id="cbNormalPriceInput" inputmode="numeric" value="200.000" placeholder="0"
+                                    class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-base font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/40 focus:border-emerald-500 focus:bg-white transition">
+                            </div>
+                        </div>
+
+                        <!-- Harga Promo di POS -->
+                        <div>
+                            <label for="cbPosPriceInput" class="block text-xs font-semibold text-slate-600 mb-1.5">Harga Promo di POS (Rp)</label>
+                            <div class="relative">
+                                <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 font-semibold text-sm">Rp</span>
+                                <input type="text" id="cbPosPriceInput" inputmode="numeric" value="1.364.000" placeholder="0"
+                                    class="w-full pl-10 pr-4 py-3 bg-emerald-50/40 border border-emerald-300 rounded-xl text-base font-bold text-emerald-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/40 focus:border-emerald-500 focus:bg-white transition">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tenor Selection for Cashback -->
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-2">Pilih Tenor (Bulan)</label>
+                        <div class="grid grid-cols-4 gap-2">
+                            <button type="button" onclick="setCbTenor(3)" data-cb-tenor="3"
+                                class="cb-tenor-btn py-2.5 rounded-xl text-sm font-bold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 theme-transition cursor-pointer">
+                                3 Bln
+                            </button>
+                            <button type="button" onclick="setCbTenor(6)" data-cb-tenor="6"
+                                class="cb-tenor-btn py-2.5 rounded-xl text-sm font-bold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 theme-transition cursor-pointer">
+                                6 Bln
+                            </button>
+                            <button type="button" onclick="setCbTenor(12)" data-cb-tenor="12"
+                                class="cb-tenor-btn py-2.5 rounded-xl text-sm font-bold bg-emerald-600 text-white border border-emerald-600 shadow-sm theme-transition cursor-pointer">
+                                12 Bln
+                            </button>
+                            <button type="button" onclick="setCbTenor(24)" data-cb-tenor="24"
+                                class="cb-tenor-btn py-2.5 rounded-xl text-sm font-bold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 theme-transition cursor-pointer">
+                                24 Bln
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT: Result Cashback Card -->
+            <div class="lg:col-span-5 space-y-5 lg:sticky lg:top-24">
+                <div class="bg-white rounded-2xl shadow-md border border-slate-200/90 overflow-hidden">
+                    <div class="bg-gradient-to-br from-emerald-600 via-teal-600 to-emerald-700 text-white p-5 sm:p-6">
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="text-xs font-semibold uppercase tracking-wider text-white/85">Estimasi Cashback</span>
+                            <span id="cbStatusBadge" class="text-[11px] font-bold bg-white/20 backdrop-blur-sm px-2.5 py-0.5 rounded-full border border-white/25">
+                                Tenor 12 Bulan
+                            </span>
+                        </div>
+                        <div class="flex items-baseline gap-1.5">
+                            <span id="cbResultDisplay" class="text-3xl sm:text-4xl font-extrabold tracking-tight">Rp 1.300.000</span>
+                        </div>
+                        <p class="mt-2 text-xs text-white/85" id="cbSubtitle">Siap langsung dipakai di kalkulator bundling HP.</p>
+                    </div>
+
+                    <div class="p-4 sm:p-5 space-y-3 text-sm">
+                        <div class="bg-slate-50 rounded-xl p-3 space-y-2 border border-slate-100 text-xs sm:text-sm">
+                            <div class="flex justify-between items-center">
+                                <span class="text-slate-600">Harga Normal Paket / Bln</span>
+                                <span id="cbResNormal" class="font-medium text-slate-800">Rp 200.000</span>
+                            </div>
+                            <div class="flex justify-between items-center" id="cbPpnRow">
+                                <span class="text-slate-600">PPN 11% / Bln</span>
+                                <span id="cbResPpn" class="font-medium text-amber-700">+ Rp 22.000</span>
+                            </div>
+                            <div class="flex justify-between items-center pt-2 border-t border-slate-200/80">
+                                <span class="font-semibold text-slate-700" id="cbResNormalFinalLabel">Paket Normal (+PPN 11%) / Bln</span>
+                                <span id="cbResNormalPlusPpn" class="font-bold text-slate-900">Rp 222.000</span>
+                            </div>
+                        </div>
+
+                        <div class="flex justify-between items-center text-slate-600">
+                            <span>Total Paket Normal (<span id="cbResTenorNum">12</span> Bln)</span>
+                            <span id="cbResTotalNormal" class="font-semibold text-slate-800">Rp 2.664.000</span>
+                        </div>
+                        <div class="flex justify-between items-center text-slate-600">
+                            <span>Harga Promo di POS</span>
+                            <span id="cbResPosPrice" class="font-semibold text-rose-600">- Rp 1.364.000</span>
+                        </div>
+                        <div class="flex justify-between items-center pt-2 border-t border-dashed border-slate-200">
+                            <span class="font-bold text-slate-800">Total Cashback</span>
+                            <span id="cbResFinalCashback" class="font-extrabold text-emerald-700 text-base">Rp 1.300.000</span>
+                        </div>
+
+                        <button type="button" onclick="applyCashbackToMain()"
+                            class="w-full mt-2 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm transition cursor-pointer">
+                            <i data-lucide="arrow-right-circle" class="w-4 h-4"></i>
+                            <span>Pakai Cashback Ini ke Hitungan HP</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-5 text-center text-xs text-slate-400">
+        Kalkulator Hitungan Operator · Harga paket pada brosur belum termasuk PPN 11%. Pembulatan rupiah menyesuaikan standar tagihan operator.
+    </footer>
+
+    <!-- Install Guide Modal (Fallback untuk iOS / Browser tanpa beforeinstallprompt) -->
+    <div id="installModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl border border-slate-200 space-y-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
+                        <i data-lucide="smartphone" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-900 text-base">Install ke Layar Utama HP</h3>
+                </div>
+                <button type="button" onclick="closeInstallModal()" class="text-slate-400 hover:text-slate-700 p-1 cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div id="installInstructions" class="space-y-3 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                <!-- Filled dynamically based on OS -->
+            </div>
+
+            <button type="button" onclick="closeInstallModal()"
+                class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition cursor-pointer">
+                Mengerti
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal Editor Harga Promo POS per Paket & Tenor -->
+    <div id="posEditorModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[85vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="p-4 sm:p-5 bg-gradient-to-r from-emerald-700 to-teal-600 text-white flex items-center justify-between gap-3 shrink-0">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
+                        <i data-lucide="edit-3" class="w-4 h-4 text-white"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <h3 class="font-bold text-sm sm:text-base leading-tight">Atur Harga Promo POS</h3>
+                        <p class="text-[11px] text-white/85 truncate">Simpan otomatis di HP/browser · Tinggal edit jika ada promo baru</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closePosEditorModal()" class="text-white/80 hover:text-white p-1.5 rounded-lg hover:bg-white/10 transition cursor-pointer shrink-0">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="px-4 sm:px-5 py-3 bg-emerald-50/70 border-b border-emerald-100 space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <a href="https://docs.google.com/spreadsheets/d/1t8Gx_3hTq0TB4LSnO5VxWVXnI2BjaYJSpwIQ-PAvotk/edit" target="_blank" rel="noopener noreferrer"
+                        class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 hover:text-emerald-900 underline underline-offset-2">
+                        <i data-lucide="sheet" class="w-4 h-4"></i>
+                        <span>Buka Google Sheet</span>
+                    </a>
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <button type="button" onclick="syncPosFromGoogleSheet()" id="syncSheetBtn"
+                            class="inline-flex items-center gap-1.5 bg-white hover:bg-emerald-50 text-emerald-700 border border-emerald-300 px-2.5 py-1.5 rounded-lg text-xs font-bold shadow-xs transition cursor-pointer">
+                            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                            <span>Tarik Data</span>
+                        </button>
+                        <button type="button" onclick="copyShareLink()"
+                            class="inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-700 text-white px-2.5 py-1.5 rounded-lg text-xs font-bold shadow-xs transition cursor-pointer">
+                            <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+                            <span>Salin Link Bagikan</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-2">
+                    <input type="url" id="scriptUrlInput" placeholder="Tempel Link Web App Google Script (https://script.google.com/macros/s/.../exec)"
+                        class="flex-1 px-3 py-1.5 bg-white border border-emerald-200 rounded-lg text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/40">
+                    <button type="button" onclick="saveScriptUrl()"
+                        class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-bold whitespace-nowrap transition cursor-pointer">
+                        Simpan Link Script
+                    </button>
+                </div>
+            </div>
+            <div class="p-4 sm:p-5 overflow-y-auto flex-1 space-y-5">
+                <div id="posEditorBody" class="space-y-5">
+                    <!-- Rendered via JS -->
+                </div>
+
+                <!-- Box Script Code.gs -->
+                <div class="border border-slate-200 rounded-xl overflow-hidden bg-slate-900 text-slate-100">
+                    <div class="px-3.5 py-2 bg-slate-800 flex items-center justify-between gap-2 border-b border-slate-700">
+                        <span class="text-xs font-bold text-emerald-400 flex items-center gap-1.5">
+                            <i data-lucide="code-2" class="w-3.5 h-3.5"></i>
+                            Script Google Apps Script (Copy ke Code.gs)
+                        </span>
+                        <button type="button" onclick="copyCodeGs()"
+                            class="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-500 text-white rounded-md text-[11px] font-bold transition cursor-pointer">
+                            Copy Script
+                        </button>
+                    </div>
+                    <pre id="codeGsPreview" class="p-3 text-[11px] leading-relaxed overflow-x-auto max-h-48 text-slate-200 font-mono select-all"></pre>
+                </div>
+            </div>
+
+            <div class="p-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 shrink-0">
+                <button type="button" onclick="resetPosPrices()"
+                    class="px-3.5 py-2 rounded-xl text-xs font-bold text-slate-600 hover:text-rose-600 hover:bg-rose-50 border border-slate-200 transition cursor-pointer">
+                    Reset Kosong
+                </button>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="closePosEditorModal()"
+                        class="px-4 py-2 rounded-xl text-xs font-bold text-slate-700 bg-white border border-slate-200 hover:bg-slate-100 transition cursor-pointer">
+                        Batal
+                    </button>
+                    <button type="button" onclick="savePosPrices()"
+                        class="px-4 py-2 rounded-xl text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 shadow-sm transition cursor-pointer">
+                        Simpan Perubahan
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 bg-slate-900 text-white px-4 py-2.5 rounded-xl shadow-xl text-xs sm:text-sm font-semibold flex items-center gap-2 z-50">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+        <span id="toastMessage">Rincian berhasil disalin untuk WhatsApp!</span>
+    </div>
+
+    <script>
+        // ==========================================
+        // PWA MANIFEST & INSTALL HANDLER
+        // ==========================================
+        let deferredPrompt = null;
+
+        function setupPwaManifest() {
+            const iconSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%23ea580c'/%3E%3Crect x='36' y='28' width='120' height='136' rx='18' fill='%23ffffff'/%3E%3Crect x='50' y='44' width='92' height='32' rx='8' fill='%23fed7aa'/%3E%3Ccircle cx='66' cy='100' r='10' fill='%23ea580c'/%3E%3Ccircle cx='96' cy='100' r='10' fill='%23ea580c'/%3E%3Ccircle cx='126' cy='100' r='10' fill='%23ea580c'/%3E%3Ccircle cx='66' cy='132' r='10' fill='%23ea580c'/%3E%3Ccircle cx='96' cy='132' r='10' fill='%23ea580c'/%3E%3Crect x='116' y='122' width='20' height='20' rx='6' fill='%2310b981'/%3E%3C/svg%3E";
+            const manifest = {
+                name: "Kalkulator Hitungan Operator",
+                short_name: "Hitung Operator",
+                description: "Simulasi bundling HP + IM3 Platinum, XL PRIO, & Hitung Cashback POS",
+                start_url: window.location.href,
+                display: "standalone",
+                background_color: "#f8fafc",
+                theme_color: "#d97706",
+                orientation: "portrait",
+                icons: [
+                    { src: iconSvg, sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" },
+                    { src: iconSvg, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
+                ]
+            };
+            const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+            const manifestURL = URL.createObjectURL(manifestBlob);
+            document.getElementById('pwaManifest').setAttribute('href', 'manifest.json');
+        }
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            const btn = document.getElementById('installAppBtn');
+            if (btn) btn.classList.remove('hidden');
+        });
+
+        function hideInstallButtonIfStandalone() {
+            const isStandalone = window.matchMedia('(display-mode: standalone)').matches
+                || window.navigator.standalone === true
+                || localStorage.getItem('appInstalled') === 'true';
+            const btn = document.getElementById('installAppBtn');
+            if (isStandalone && btn) {
+                btn.classList.add('hidden');
+            }
+        }
+
+        window.addEventListener('appinstalled', () => {
+            deferredPrompt = null;
+            localStorage.setItem('appInstalled', 'true');
+            const btn = document.getElementById('installAppBtn');
+            if (btn) {
+                btn.classList.add('hidden');
+            }
+            showToast('Aplikasi berhasil diinstall ke layar utama!');
+        });
+
+        function installApp() {
+            // Jika browser mendukung prompt install langsung (Android/Chrome HTTPS)
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.then((choiceResult) => {
+                    if (choiceResult.outcome === 'accepted') {
+                        showToast('Sedang menginstall aplikasi ke HP...');
+                    }
+                    deferredPrompt = null;
+                });
+                return;
+            }
+
+            // Fallback: Tampilkan panduan singkat sesuai perangkat (iOS Safari / file:// lokal)
+            const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+            const container = document.getElementById('installInstructions');
+            if (isIos) {
+                container.innerHTML = `
+                    <p>Di <b>iPhone / iPad (Safari)</b>, ikuti 3 langkah cepat ini:</p>
+                    <ol class="list-decimal list-inside space-y-2 bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 text-slate-700 font-medium">
+                        <li>Tekan ikon <b>Share (Bagikan)</b> di bagian bawah Safari.</li>
+                        <li>Pilih menu <b>"Add to Home Screen" / "Tambahkan ke Layar Utama"</b>.</li>
+                        <li>Tekan <b>"Add" / "Tambah"</b> di pojok kanan atas.</li>
+                    </ol>
+                `;
+            } else {
+                container.innerHTML = `
+                    <p>Untuk memasang langsung ke layar utama HP:</p>
+                    <ol class="list-decimal list-inside space-y-2 bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 text-slate-700 font-medium">
+                        <li>Tekan tombol menu <b>titik tiga (⋮)</b> di pojok kanan atas browser Chrome/Edge.</li>
+                        <li>Pilih <b>"Tambahkan ke layar utama"</b> atau <b>"Install aplikasi"</b>.</li>
+                        <li>Tekan <b>"Install" / "Tambahkan"</b>.</li>
+                    </ol>
+                    <p class="text-[11px] text-slate-500">Catatan: Tombol install otomatis langsung muncul pop-up jika file ini dibuka lewat link website <b>HTTPS</b> (misalnya GitHub Pages / Netlify / Vercel).</p>
+                `;
+            }
+            document.getElementById('installModal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeInstallModal() {
+            document.getElementById('installModal').classList.add('hidden');
+        }
+
+        // ==========================================
+        // DATA PAKET OPERATOR (Sesuai Brosur)
+        // ==========================================
+        const IM3_PACKAGES = [
+            {
+                id: 'im3-35',
+                name: 'Platinum 35 GB',
+                totalLabel: '35 GB Total',
+                price: 80000,
+                isNew: true,
+                benefits: [
+                    { icon: 'layers', label: 'Kuota Utama', value: '25 GB' },
+                    { icon: 'radio', label: 'Kuota 5G', value: '10 GB' },
+                    { icon: 'globe', label: 'Kuota Online', value: '-' },
+                    { icon: 'plane', label: 'Kuota Roaming', value: '-' },
+                    { icon: 'phone', label: 'Telepon ke Operator Lain', value: '25 mnt' },
+                    { icon: 'message-square', label: 'SMS', value: '25' },
+                    { icon: 'map-pin', label: 'Negara Roaming Tambahan', value: '-' }
+                ]
+            },
+            {
+                id: 'im3-90',
+                name: 'Platinum 90 GB',
+                totalLabel: '90 GB Total',
+                price: 100000,
+                benefits: [
+                    { icon: 'layers', label: 'Kuota Utama', value: '50 GB' },
+                    { icon: 'radio', label: 'Kuota 5G', value: '20 GB' },
+                    { icon: 'globe', label: 'Kuota Online', value: '20 GB' },
+                    { icon: 'plane', label: 'Kuota Roaming', value: '-' },
+                    { icon: 'phone', label: 'Telepon ke Operator Lain', value: '50 mnt' },
+                    { icon: 'message-square', label: 'SMS', value: '50' },
+                    { icon: 'map-pin', label: 'Negara Roaming Tambahan', value: '-' }
+                ]
+            },
+            {
+                id: 'im3-175',
+                name: 'Platinum VIP 175 GB',
+                totalLabel: '175 GB Total',
+                price: 150000,
+                benefits: [
+                    { icon: 'layers', label: 'Kuota Utama', value: '100 GB' },
+                    { icon: 'radio', label: 'Kuota 5G', value: '50 GB' },
+                    { icon: 'globe', label: 'Kuota Online', value: '25 GB' },
+                    { icon: 'plane', label: 'Kuota Roaming', value: '2 GB' },
+                    { icon: 'phone', label: 'Telepon ke Operator Lain', value: '100 mnt' },
+                    { icon: 'message-square', label: 'SMS', value: '100' },
+                    { icon: 'map-pin', label: 'Negara Roaming Tambahan', value: '18 Negara' }
+                ]
+            },
+            {
+                id: 'im3-275',
+                name: 'Platinum VIP 275 GB',
+                totalLabel: '275 GB Total',
+                price: 170000,
+                benefits: [
+                    { icon: 'layers', label: 'Kuota Utama', value: '125 GB' },
+                    { icon: 'radio', label: 'Kuota 5G', value: '125 GB' },
+                    { icon: 'globe', label: 'Kuota Online', value: '25 GB' },
+                    { icon: 'plane', label: 'Kuota Roaming', value: '3 GB' },
+                    { icon: 'phone', label: 'Telepon ke Operator Lain', value: '100 mnt' },
+                    { icon: 'message-square', label: 'SMS', value: '100' },
+                    { icon: 'map-pin', label: 'Negara Roaming Tambahan', value: '18 Negara' }
+                ]
+            },
+            {
+                id: 'im3-400',
+                name: 'Platinum VIP 400 GB',
+                totalLabel: '400 GB Total',
+                price: 200000,
+                benefits: [
+                    { icon: 'layers', label: 'Kuota Utama', value: '200 GB' },
+                    { icon: 'radio', label: 'Kuota 5G', value: '200 GB' },
+                    { icon: 'globe', label: 'Kuota Online', value: '-' },
+                    { icon: 'plane', label: 'Kuota Roaming', value: '3 GB' },
+                    { icon: 'phone', label: 'Telepon ke Operator Lain', value: '100 mnt' },
+                    { icon: 'message-square', label: 'SMS', value: '100' },
+                    { icon: 'map-pin', label: 'Negara Roaming Tambahan', value: '106 Negara' }
+                ]
+            },
+            {
+                id: 'im3-600',
+                name: 'Platinum VIP 600 GB',
+                totalLabel: '600 GB Total',
+                price: 300000,
+                benefits: [
+                    { icon: 'layers', label: 'Kuota Utama', value: '300 GB' },
+                    { icon: 'radio', label: 'Kuota 5G', value: '300 GB' },
+                    { icon: 'globe', label: 'Kuota Online', value: '-' },
+                    { icon: 'plane', label: 'Kuota Roaming', value: '3 GB' },
+                    { icon: 'phone', label: 'Telepon ke Operator Lain', value: '100 mnt' },
+                    { icon: 'message-square', label: 'SMS', value: '100' },
+                    { icon: 'map-pin', label: 'Negara Roaming Tambahan', value: '106 Negara' }
+                ]
+            },
+            {
+                id: 'im3-1000',
+                name: 'Platinum VIP 1000 GB',
+                totalLabel: '1000 GB Total',
+                price: 500000,
+                isNew: true,
+                benefits: [
+                    { icon: 'layers', label: 'Kuota Utama', value: '500 GB' },
+                    { icon: 'radio', label: 'Kuota 5G', value: '500 GB' },
+                    { icon: 'globe', label: 'Kuota Online', value: '-' },
+                    { icon: 'plane', label: 'Kuota Roaming', value: '5 GB' },
+                    { icon: 'phone', label: 'Telepon ke Operator Lain', value: '100 mnt' },
+                    { icon: 'message-square', label: 'SMS', value: '100' },
+                    { icon: 'map-pin', label: 'Negara Roaming Tambahan', value: '106 Negara' }
+                ]
+            }
+        ];
+
+        const XL_PACKAGES = [
+            {
+                id: 'xl-60',
+                name: 'PRIO 60K',
+                totalLabel: '25 GB',
+                regularPrice: 60000,
+                tenorPrices: {
+                    24: { final: 1440000, monthly: 60000 },
+                    12: { final: 720000, monthly: 60000 },
+                    6: { final: 360000, monthly: 60000 },
+                    3: { final: 180000, monthly: 60000 }
+                },
+                benefits: [
+                    { icon: 'database', label: 'Kuota Utama', value: '25 GB' },
+                    { icon: 'phone', label: 'Nelpon/SMS Semua Operator', value: '60 mnt · 60 SMS' },
+                    { icon: 'infinity', label: 'Nelpon/SMS XL·AXIS·Smartfren', value: 'Unlimited' },
+                    { icon: 'sparkles', label: 'Google AI', value: 'Ya' },
+                    { icon: 'plane', label: 'Instant Roaming', value: '100 MB' },
+                    { icon: 'ticket', label: 'Pass Lite', value: '-' },
+                    { icon: 'play-circle', label: 'Subscription', value: '-' }
+                ]
+            },
+            {
+                id: 'xl-100',
+                name: 'PRIO 100K',
+                totalLabel: '80 GB',
+                regularPrice: 100000,
+                tenorPrices: {
+                    24: { final: 2400000, monthly: 100000 },
+                    12: { final: 1200000, monthly: 100000 },
+                    6: { final: 600000, monthly: 100000 },
+                    3: { final: 300000, monthly: 100000 }
+                },
+                benefits: [
+                    { icon: 'database', label: 'Kuota Utama', value: '80 GB' },
+                    { icon: 'phone', label: 'Nelpon/SMS Semua Operator', value: '180 mnt · 180 SMS' },
+                    { icon: 'infinity', label: 'Nelpon/SMS XL·AXIS·Smartfren', value: 'Unlimited' },
+                    { icon: 'sparkles', label: 'Google AI', value: 'Ya' },
+                    { icon: 'plane', label: 'Instant Roaming', value: '500 MB' },
+                    { icon: 'ticket', label: 'Pass Lite', value: 'Ya' },
+                    { icon: 'play-circle', label: 'Subscription', value: 'Vidio Platinum Mobile' }
+                ]
+            },
+            {
+                id: 'xl-150',
+                name: 'PRIO 150K',
+                totalLabel: '175 GB',
+                regularPrice: 150000,
+                tenorPrices: {
+                    24: { final: 3600000, monthly: 150000 },
+                    12: { final: 1800000, monthly: 150000 },
+                    6: { final: 900000, monthly: 150000 },
+                    3: { final: 450000, monthly: 150000 }
+                },
+                benefits: [
+                    { icon: 'database', label: 'Kuota Utama', value: '175 GB' },
+                    { icon: 'phone', label: 'Nelpon/SMS Semua Operator', value: '300 mnt · 300 SMS' },
+                    { icon: 'infinity', label: 'Nelpon/SMS XL·AXIS·Smartfren', value: 'Unlimited' },
+                    { icon: 'sparkles', label: 'Google AI', value: 'Ya' },
+                    { icon: 'plane', label: 'Instant Roaming', value: '2 GB' },
+                    { icon: 'ticket', label: 'Pass Lite', value: 'Ya' },
+                    { icon: 'play-circle', label: 'Subscription', value: 'Vidio Platinum Mobile' }
+                ]
+            },
+            {
+                id: 'xl-ultra',
+                name: 'PRIO Ultra 5G+',
+                totalLabel: 'Unlimited',
+                regularPrice: 200000,
+                tenorPrices: {
+                    24: { final: 4800000, monthly: 200000 },
+                    12: { final: 2400000, monthly: 200000 },
+                    6: { final: 1200000, monthly: 200000 },
+                    3: { final: 600000, monthly: 200000 }
+                },
+                benefits: [
+                    { icon: 'database', label: 'Kuota Utama', value: 'Unlimited' },
+                    { icon: 'phone', label: 'Nelpon/SMS Semua Operator', value: '360 mnt · 360 SMS' },
+                    { icon: 'infinity', label: 'Nelpon/SMS XL·AXIS·Smartfren', value: 'Unlimited' },
+                    { icon: 'sparkles', label: 'Google AI', value: 'Ya' },
+                    { icon: 'plane', label: 'Instant Roaming', value: '5 GB' },
+                    { icon: 'ticket', label: 'Pass Lite', value: 'Ya' },
+                    { icon: 'play-circle', label: 'Subscription', value: 'Vidio Platinum Extra Mobile' }
+                ]
+            }
+        ];
+
+        // ==========================================
+        // STATE MANAGEMENT
+        // ==========================================
+        let state = {
+            operator: 'im3',
+            lastBundlingOp: 'im3',
+            hargaHp: 0,
+            cashback: 0,
+            tenor: 24,
+            selectedIm3Id: 'im3-175',
+            selectedXlId: 'xl-ultra',
+            showTotalPerMonth: false,
+            showTotalKeseluruhan: false,
+            cbTenor: 24,
+            cbNormalPrice: 200000,
+            cbPosPrice: 1364000,
+            cbLastCashback: 1300000,
+            lastMainPpnContext: '',
+            lastCbPpnContext: ''
+        };
+
+        function triggerSurpriseConfetti(anchorEl) {
+            const rect = anchorEl.getBoundingClientRect();
+            const originX = rect.left + rect.width / 2;
+            const originY = rect.top + rect.height / 2;
+            const colors = ['#facc15', '#fb923c', '#34d399', '#38bdf8', '#f472b6', '#ffffff', '#a78bfa'];
+            const count = 28;
+
+            for (let i = 0; i < count; i++) {
+                const piece = document.createElement('div');
+                piece.className = 'confetti-piece';
+                const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
+                const dist = 55 + Math.random() * 115;
+                const tx = Math.cos(angle) * dist;
+                const ty = Math.sin(angle) * dist - 25;
+                const rot = (Math.random() - 0.5) * 720;
+                const size = 6 + Math.random() * 6;
+
+                piece.style.left = `${originX}px`;
+                piece.style.top = `${originY}px`;
+                piece.style.width = `${size}px`;
+                piece.style.height = `${size * (Math.random() > 0.5 ? 1 : 0.6)}px`;
+                piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                piece.style.setProperty('--tx', `${tx}px`);
+                piece.style.setProperty('--ty', `${ty}px`);
+                piece.style.setProperty('--rot', `${rot}deg`);
+                if (Math.random() > 0.65) piece.style.borderRadius = '9999px';
+
+                document.body.appendChild(piece);
+                setTimeout(() => piece.remove(), 900);
+            }
+        }
+
+        function toggleTotalPerMonth() {
+            state.showTotalPerMonth = !state.showTotalPerMonth;
+            const btn = document.getElementById('toggleMonthlyBtn');
+            const box = document.getElementById('totalPerMonthBox');
+
+            if (state.showTotalPerMonth) {
+                const rectSource = btn;
+                triggerSurpriseConfetti(rectSource);
+                btn.classList.add('hidden');
+                box.classList.remove('hidden', 'surprise-pop');
+                void box.offsetWidth;
+                box.classList.add('surprise-pop');
+            } else {
+                box.classList.add('hidden');
+                box.classList.remove('surprise-pop');
+                btn.classList.remove('hidden');
+            }
+        }
+
+        function toggleTotalKeseluruhan() {
+            state.showTotalKeseluruhan = !state.showTotalKeseluruhan;
+            const box = document.getElementById('totalKeseluruhanBox');
+            const btnText = document.getElementById('toggleTotalBtnText');
+            const icon = document.getElementById('toggleTotalIcon');
+
+            if (state.showTotalKeseluruhan) {
+                box.classList.remove('hidden');
+                btnText.textContent = 'Sembunyikan Lock Limit';
+                icon.setAttribute('data-lucide', 'eye-off');
+            } else {
+                box.classList.add('hidden');
+                btnText.textContent = 'Lihat Lock Limit';
+                icon.setAttribute('data-lucide', 'eye');
+            }
+            lucide.createIcons();
+        }
+
+        function formatRp(num, withPrefix = true) {
+            const rounded = Math.round(num);
+            const formatted = Math.abs(rounded).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+            const sign = rounded < 0 ? '-' : '';
+            return withPrefix ? `${sign}Rp ${formatted}` : `${sign}${formatted}`;
+        }
+
+        function parseNumberInput(value) {
+            const clean = String(value).replace(/[^\d]/g, '');
+            return clean ? parseInt(clean, 10) : 0;
+        }
+
+        function setupCurrencyInput(elementId, stateKey, callback) {
+            const el = document.getElementById(elementId);
+            el.addEventListener('input', (e) => {
+                const numericVal = parseNumberInput(e.target.value);
+                e.target.value = numericVal > 0 ? formatRp(numericVal, false) : '';
+                if (stateKey) state[stateKey] = numericVal;
+                if (callback) callback();
+            });
+        }
+
+        function applyTheme() {
+            const header = document.getElementById('appHeader');
+            const banner = document.getElementById('summaryBanner');
+            const subtitle = document.getElementById('headerSubtitle');
+            const pkgTitle = document.getElementById('packageSectionTitle');
+            const benefitIcon = document.getElementById('benefitIcon');
+            const benefitBadge = document.getElementById('benefitBadge');
+            const bundlingView = document.getElementById('bundlingView');
+            const cashbackView = document.getElementById('cashbackView');
+            const metaTheme = document.getElementById('metaThemeColor');
+
+            document.querySelectorAll('.operator-tab').forEach(tab => {
+                tab.className = 'operator-tab flex items-center justify-center gap-1.5 sm:gap-2 py-2.5 px-2 sm:px-3 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 theme-transition cursor-pointer';
+            });
+
+            if (state.operator === 'cashback') {
+                bundlingView.classList.add('hidden');
+                cashbackView.classList.remove('hidden');
+                header.className = 'bg-gradient-to-r from-emerald-700 via-teal-600 to-emerald-700 text-white shadow-md theme-transition sticky top-0 z-30';
+                metaTheme.setAttribute('content', '#059669');
+                subtitle.textContent = 'Hitung Cashback · Dari Harga Normal (+PPN 11%) & Harga Promo POS';
+                document.getElementById('tab-cashback').className = 'operator-tab flex items-center justify-center gap-1.5 sm:gap-2 py-2.5 px-2 sm:px-3 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-sm theme-transition cursor-pointer';
+                return;
+            }
+
+            bundlingView.classList.remove('hidden');
+            cashbackView.classList.add('hidden');
+
+            if (state.operator === 'im3') {
+                header.className = 'bg-gradient-to-r from-amber-600 via-orange-600 to-amber-700 text-white shadow-md theme-transition sticky top-0 z-30';
+                banner.className = 'bg-gradient-to-br from-amber-500 via-orange-600 to-amber-700 text-white p-5 sm:p-6 theme-transition';
+                metaTheme.setAttribute('content', '#d97706');
+                subtitle.textContent = 'IM3 Platinum · Simulasi Bundling HP + Paket';
+                pkgTitle.textContent = 'Pilih Paket IM3 Platinum';
+                benefitIcon.className = 'w-4 h-4 text-amber-500';
+                benefitBadge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800';
+                document.getElementById('tab-im3').className = 'operator-tab flex items-center justify-center gap-1.5 sm:gap-2 py-2.5 px-2 sm:px-3 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-amber-500 to-orange-600 text-white shadow-sm theme-transition cursor-pointer';
+            } else if (state.operator === 'xl') {
+                header.className = 'bg-gradient-to-r from-blue-700 via-blue-600 to-indigo-700 text-white shadow-md theme-transition sticky top-0 z-30';
+                banner.className = 'bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-800 text-white p-5 sm:p-6 theme-transition';
+                metaTheme.setAttribute('content', '#1d4ed8');
+                subtitle.textContent = 'XL PRIO Bundling · Harga Paket Sesuai Tenor';
+                pkgTitle.textContent = `Pilih Paket XL PRIO (Tenor ${state.tenor} Bulan)`;
+                benefitIcon.className = 'w-4 h-4 text-blue-600';
+                benefitBadge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800';
+                document.getElementById('tab-xl').className = 'operator-tab flex items-center justify-center gap-1.5 sm:gap-2 py-2.5 px-2 sm:px-3 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-sm theme-transition cursor-pointer';
+            } else {
+                header.className = 'bg-gradient-to-r from-slate-800 via-slate-700 to-slate-800 text-white shadow-md theme-transition sticky top-0 z-30';
+                banner.className = 'bg-gradient-to-br from-slate-800 via-slate-700 to-slate-900 text-white p-5 sm:p-6 theme-transition';
+                metaTheme.setAttribute('content', '#1e293b');
+                subtitle.textContent = 'Mode Manual / Kustom · Input Harga Bebas';
+                pkgTitle.textContent = 'Input Harga Paket Manual';
+                benefitIcon.className = 'w-4 h-4 text-slate-600';
+                benefitBadge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700';
+                document.getElementById('tab-manual').className = 'operator-tab flex items-center justify-center gap-1.5 sm:gap-2 py-2.5 px-2 sm:px-3 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 text-white shadow-sm theme-transition cursor-pointer';
+            }
+
+            document.querySelectorAll('.tenor-btn').forEach(btn => {
+                const t = parseInt(btn.dataset.tenor, 10);
+                if (t === state.tenor) {
+                    if (state.operator === 'im3') {
+                        btn.className = 'tenor-btn py-2.5 rounded-xl text-sm font-bold bg-amber-500 text-white border border-amber-500 shadow-sm theme-transition cursor-pointer';
+                    } else if (state.operator === 'xl') {
+                        btn.className = 'tenor-btn py-2.5 rounded-xl text-sm font-bold bg-blue-600 text-white border border-blue-600 shadow-sm theme-transition cursor-pointer';
+                    } else {
+                        btn.className = 'tenor-btn py-2.5 rounded-xl text-sm font-bold bg-slate-800 text-white border border-slate-800 shadow-sm theme-transition cursor-pointer';
+                    }
+                } else {
+                    btn.className = 'tenor-btn py-2.5 rounded-xl text-sm font-bold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 theme-transition cursor-pointer';
+                }
+            });
+        }
+
+        function setOperator(op) {
+            if (op !== 'cashback') state.lastBundlingOp = op;
+            state.operator = op;
+            if (op === 'xl') {
+                state.selectedXlId = 'xl-ultra';
+                state.tenor = 24;
+                state.lastMainPpnContext = '';
+                const ppnToggle = document.getElementById('ppnToggle');
+                if (ppnToggle) ppnToggle.checked = false;
+            }
+            applyTheme();
+            if (op === 'cashback') {
+                calculateCashback();
+            } else {
+                autoFillMainCashbackFromPos();
+                renderPackages();
+                calculateAll();
+            }
+            lucide.createIcons();
+        }
+
+        const DEFAULT_CASHBACK_BY_PKG = {
+            'im3-35': 300000,
+            'im3-90': 500000,
+            'im3-175': 1300000,
+            'im3-275': 1500000,
+            'im3-400': 1800000,
+            'im3-600': 2500000,
+            'im3-1000': 4000000,
+            'xl-60': 300000,
+            'xl-100': 600000,
+            'xl-150': 1000000,
+            'xl-ultra': 1500000
+        };
+
+        function autoFillMainCashbackFromPos() {
+            if (state.operator === 'manual') return;
+            const pkg = getCurrentPackageData();
+            if (!pkg) return;
+            const pkgId = state.operator === 'im3' ? state.selectedIm3Id : state.selectedXlId;
+            const key = `${pkgId}_${state.tenor}`;
+            const savedPos = posPrices[key];
+            const cbEl = document.getElementById('cashbackInput');
+            if (savedPos && savedPos > 0) {
+                const isXlUltra = state.operator === 'xl' && state.selectedXlId === 'xl-ultra';
+                const includePpn = isXlUltra ? document.getElementById('ppnToggle').checked : true;
+                const normalMonthly = pkg.baseMonthlyPrice || 0;
+                const normalWithPpn = includePpn ? normalMonthly * 1.11 : normalMonthly;
+                const computedCashback = Math.max(0, Math.round(normalWithPpn * state.tenor - savedPos));
+                state.cashback = computedCashback;
+                if (cbEl) cbEl.value = formatRp(computedCashback, false);
+            } else {
+                const baseFallback = DEFAULT_CASHBACK_BY_PKG[pkgId] || 500000;
+                const tenorFactor = state.tenor / 12;
+                const fallbackCashback = Math.round((baseFallback * tenorFactor) / 50000) * 50000;
+                state.cashback = fallbackCashback;
+                if (cbEl) cbEl.value = formatRp(fallbackCashback, false);
+            }
+        }
+
+        function setTenor(tenor) {
+            state.tenor = tenor;
+            autoFillMainCashbackFromPos();
+            applyTheme();
+            autoFillMainCashbackFromPos();
+            renderPackages();
+            calculateAll();
+        }
+
+        function selectPackage(id) {
+            if (state.operator === 'im3') state.selectedIm3Id = id;
+            if (state.operator === 'xl') {
+                state.selectedXlId = id;
+                const isXlUltra = id === 'xl-ultra';
+                updatePpnToggleLock('ppnToggle', 'ppnToggleLabel', 'ppnLockIcon', true, isXlUltra ? false : true);
+                state.lastMainPpnContext = isXlUltra ? 'xl-ultra' : 'locked';
+            }
+            autoFillMainCashbackFromPos();
+            renderPackages();
+            calculateAll();
+        }
+
+        function updatePpnToggleLock(toggleId, labelId, iconId, isUnlocked, defaultState = null) {
+            const toggle = document.getElementById(toggleId);
+            const label = document.getElementById(labelId);
+            const icon = document.getElementById(iconId);
+            if (!toggle || !label) return;
+
+            if (isUnlocked) {
+                toggle.disabled = false;
+                if (defaultState !== null) {
+                    toggle.checked = defaultState;
+                }
+                label.classList.remove('cursor-not-allowed', 'opacity-90');
+                label.classList.add('cursor-pointer');
+                if (icon) icon.classList.add('hidden');
+            } else {
+                toggle.checked = true;
+                toggle.disabled = true;
+                label.classList.remove('cursor-pointer');
+                label.classList.add('cursor-not-allowed', 'opacity-90');
+                if (icon) icon.classList.remove('hidden');
+            }
+        }
+
+        const GOOGLE_SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/1t8Gx_3hTq0TB4LSnO5VxWVXnI2BjaYJSpwIQ-PAvotk/export?format=csv';
+        const POS_STORAGE_KEY = 'kalkulator_operator_pos_prices_v1';
+        const SCRIPT_URL_KEY = 'kalkulator_operator_script_url_v1';
+
+        const CODE_GS_CONTENT = `// Pakai file code.gs gabungan (Operator + TecProtec). Jangan ganti dengan script lain.`;
+
+        function getScriptUrl() {
+            if (window.API_URL) return window.API_URL;
+            try {
+                const params = new URLSearchParams(window.location.search);
+                const fromUrl = params.get('script');
+                if (fromUrl) {
+                    localStorage.setItem(SCRIPT_URL_KEY, fromUrl);
+                    return fromUrl;
+                }
+                return localStorage.getItem(SCRIPT_URL_KEY) || '';
+            } catch (e) {
+                return '';
+            }
+        }
+
+        function saveScriptUrl() {
+            const val = (document.getElementById('scriptUrlInput').value || '').trim();
+            try {
+                localStorage.setItem(SCRIPT_URL_KEY, val);
+            } catch (e) {}
+            if (val) {
+                showToast('Link Script tersimpan! Klik Tarik Data untuk sinkron.');
+            } else {
+                showToast('Link Script dikosongkan.');
+            }
+        }
+
+        function copyShareLink() {
+            const scriptUrl = getScriptUrl();
+            const baseUrl = window.location.href.split('?')[0];
+            const shareUrl = scriptUrl
+                ? `${baseUrl}?script=${encodeURIComponent(scriptUrl)}`
+                : baseUrl;
+            const textarea = document.createElement('textarea');
+            textarea.value = shareUrl;
+            textarea.style.position = 'fixed';
+            textarea.style.left = '-9999px';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast(scriptUrl ? 'Link bagikan (dengan koneksi Sheet) disalin!' : 'Link aplikasi disalin!');
+            } catch (e) {
+                showToast('Gagal menyalin link.');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function copyCodeGs() {
+            const textarea = document.createElement('textarea');
+            textarea.value = CODE_GS_CONTENT;
+            textarea.style.position = 'fixed';
+            textarea.style.left = '-9999px';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast('Script Code.gs berhasil disalin!');
+            } catch (e) {
+                showToast('Gagal menyalin script.');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        let isSyncingPos = false;
+        let lastPosSnapshot = '';
+
+        function applyPosPricesData(newPrices, silent = false) {
+            const snapshot = JSON.stringify(newPrices);
+            const changed = snapshot !== lastPosSnapshot;
+            lastPosSnapshot = snapshot;
+            posPrices = newPrices;
+            try { localStorage.setItem(POS_STORAGE_KEY, snapshot); } catch (e) {}
+            if (changed || !silent) {
+                autoFillMainCashbackFromPos();
+                autoApplySavedPosPrice();
+                calculateAll();
+                calculateCashback();
+                const modal = document.getElementById('posEditorModal');
+                if (modal && !modal.classList.contains('hidden') && document.activeElement && !document.activeElement.classList.contains('pos-editor-input')) {
+                    openPosEditorModal();
+                }
+            }
+            return changed;
+        }
+
+        async function syncPosFromGoogleSheet(silent = false) {
+            if (isSyncingPos) return;
+            isSyncingPos = true;
+            const btn = document.getElementById('syncSheetBtn');
+            if (btn && !silent) btn.disabled = true;
+            try {
+                const scriptUrl = getScriptUrl();
+                let newPrices = {};
+                if (scriptUrl) {
+                    const res = await fetch(scriptUrl + (scriptUrl.includes('?') ? '&' : '?') + 't=' + Date.now(), {
+                        redirect: 'follow'
+                    });
+                    if (!res.ok) throw new Error('HTTP ' + res.status);
+                    const jsonData = await res.json();
+                    if (jsonData && typeof jsonData === 'object') {
+                        newPrices = jsonData;
+                    }
+                } else {
+                    const res = await fetch(GOOGLE_SHEET_CSV_URL + '&t=' + Date.now());
+                    if (!res.ok) throw new Error('HTTP ' + res.status);
+                    const csvText = await res.text();
+                    const lines = csvText.split(/\r?\n/).filter(l => l.trim().length > 0);
+                    if (lines.length < 2) throw new Error('Sheet kosong');
+                    for (let i = 1; i < lines.length; i++) {
+                        const cols = lines[i].split(',').map(c => c.replace(/^"|"$/g, '').trim());
+                        const pkgId = cols[0];
+                        if (!pkgId) continue;
+                        const t3 = parseNumberInput(cols[4] || '');
+                        const t6 = parseNumberInput(cols[5] || '');
+                        const t12 = parseNumberInput(cols[6] || '');
+                        const t24 = parseNumberInput(cols[7] || '');
+                        if (t3 > 0) newPrices[`${pkgId}_3`] = t3;
+                        if (t6 > 0) newPrices[`${pkgId}_6`] = t6;
+                        if (t12 > 0) newPrices[`${pkgId}_12`] = t12;
+                        if (t24 > 0) newPrices[`${pkgId}_24`] = t24;
+                    }
+                }
+                const changed = applyPosPricesData(newPrices, silent);
+                if (!silent) {
+                    showToast('Berhasil tarik data Harga POS dari Google Sheet!');
+                } else if (changed) {
+                    showToast('Harga POS otomatis diperbarui dari server!');
+                }
+            } catch (err) {
+                if (!silent) {
+                    showToast('Gagal tarik Sheet. Pastikan akses Sheet: Siapa saja dengan link dapat melihat.');
+                }
+            } finally {
+                isSyncingPos = false;
+                if (btn) btn.disabled = false;
+            }
+        }
+
+        function startAutoSyncPos() {
+            // Sync immediately on load, then every 15s and when returning to the app
+            syncPosFromGoogleSheet(true);
+            setInterval(() => {
+                if (!document.hidden) {
+                    syncPosFromGoogleSheet(true);
+                }
+            }, 15000);
+            document.addEventListener('visibilitychange', () => {
+                if (!document.hidden) {
+                    syncPosFromGoogleSheet(true);
+                }
+            });
+            window.addEventListener('focus', () => {
+                syncPosFromGoogleSheet(true);
+            });
+        }
+        let posPrices = {};
+
+        function loadPosPrices() {
+            try {
+                const raw = localStorage.getItem(POS_STORAGE_KEY);
+                posPrices = raw ? JSON.parse(raw) : {};
+            } catch (e) {
+                posPrices = {};
+            }
+        }
+
+        function getCbSelectedPkgId() {
+            const presetSelect = document.getElementById('cbPackagePreset');
+            if (!presetSelect) return '';
+            const opt = presetSelect.options[presetSelect.selectedIndex];
+            return opt ? (opt.getAttribute('data-id') || '') : '';
+        }
+
+        function autoApplySavedPosPrice() {
+            const pkgId = getCbSelectedPkgId();
+            if (!pkgId) return;
+            const savedVal = posPrices[`${pkgId}_${state.cbTenor}`];
+            if (savedVal !== undefined && savedVal !== null && savedVal > 0) {
+                state.cbPosPrice = savedVal;
+                document.getElementById('cbPosPriceInput').value = formatRp(savedVal, false);
+            }
+        }
+
+        function openPosEditorModal() {
+            loadPosPrices();
+            const body = document.getElementById('posEditorBody');
+            const tenors = [3, 6, 12, 24];
+
+            const renderGroup = (title, pkgs, accentClass) => {
+                const rows = pkgs.map(pkg => `
+                    <tr class="border-t border-slate-100">
+                        <td class="py-2 pr-2 font-semibold text-slate-800 whitespace-nowrap text-xs">${pkg.name}</td>
+                        ${tenors.map(t => {
+                            const key = `${pkg.id}_${t}`;
+                            const val = posPrices[key] > 0 ? formatRp(posPrices[key], false) : '';
+                            return `<td class="py-2 px-1">
+                                <input type="text" inputmode="numeric" data-pos-key="${key}" value="${val}" placeholder="0"
+                                    class="pos-editor-input w-full min-w-[84px] px-2 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-bold text-slate-800 text-right focus:outline-none focus:ring-2 focus:ring-emerald-500/40 focus:border-emerald-500 focus:bg-white transition">
+                            </td>`;
+                        }).join('')}
+                    </tr>
+                `).join('');
+
+                return `
+                    <div class="space-y-2">
+                        <h4 class="text-xs font-extrabold uppercase tracking-wider ${accentClass}">${title}</h4>
+                        <div class="overflow-x-auto border border-slate-200 rounded-xl bg-white">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-slate-50 text-[11px] font-bold text-slate-500">
+                                        <th class="py-2 px-2.5">Paket</th>
+                                        ${tenors.map(t => `<th class="py-2 px-2 text-right">${t} Bln</th>`).join('')}
+                                    </tr>
+                                </thead>
+                                <tbody class="px-2">
+                                    ${rows}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                `;
+            };
+
+            body.innerHTML = renderGroup('IM3 Platinum', IM3_PACKAGES, 'text-amber-600')
+                           + renderGroup('XL PRIO', XL_PACKAGES, 'text-blue-600');
+
+            body.querySelectorAll('.pos-editor-input').forEach(inp => {
+                inp.addEventListener('input', (e) => {
+                    const num = parseNumberInput(e.target.value);
+                    e.target.value = num > 0 ? formatRp(num, false) : '';
+                });
+            });
+
+            const scriptInp = document.getElementById('scriptUrlInput');
+            if (scriptInp) scriptInp.value = getScriptUrl();
+            const codePre = document.getElementById('codeGsPreview');
+            if (codePre) codePre.textContent = CODE_GS_CONTENT;
+
+            document.getElementById('posEditorModal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closePosEditorModal() {
+            document.getElementById('posEditorModal').classList.add('hidden');
+        }
+
+        async function savePosPrices() {
+            const newPrices = {};
+            document.querySelectorAll('.pos-editor-input').forEach(inp => {
+                const key = inp.getAttribute('data-pos-key');
+                const num = parseNumberInput(inp.value);
+                if (num > 0) newPrices[key] = num;
+            });
+            posPrices = newPrices;
+            try {
+                localStorage.setItem(POS_STORAGE_KEY, JSON.stringify(posPrices));
+            } catch (e) {}
+            autoFillMainCashbackFromPos();
+            autoApplySavedPosPrice();
+            calculateAll();
+            calculateCashback();
+
+            lastPosSnapshot = JSON.stringify(posPrices);
+            const scriptUrl = getScriptUrl();
+            if (scriptUrl) {
+                try {
+                    await fetch(scriptUrl, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify(posPrices)
+                    });
+                    closePosEditorModal();
+                    showToast('Tersimpan & disinkronkan ke semua HP!');
+                    setTimeout(() => syncPosFromGoogleSheet(true), 1500);
+                    return;
+                } catch (e) {
+                    closePosEditorModal();
+                    showToast('Tersimpan lokal, tapi gagal kirim ke Google Sheet.');
+                    return;
+                }
+            }
+            closePosEditorModal();
+            showToast('Harga POS promo berhasil disimpan (pasang Link Script agar sinkron ke HP lain).');
+        }
+
+        function resetPosPrices() {
+            document.querySelectorAll('.pos-editor-input').forEach(inp => {
+                inp.value = '';
+            });
+        }
+
+        function onCbPresetChange() {
+            const val = document.getElementById('cbPackagePreset').value;
+            if (val !== 'custom') {
+                const price = parseInt(val, 10);
+                state.cbNormalPrice = price;
+                document.getElementById('cbNormalPriceInput').value = formatRp(price, false);
+                autoApplySavedPosPrice();
+                calculateCashback();
+            }
+        }
+
+        function setCbTenor(tenor) {
+            state.cbTenor = tenor;
+            document.querySelectorAll('.cb-tenor-btn').forEach(btn => {
+                const t = parseInt(btn.dataset.cbTenor, 10);
+                if (t === tenor) {
+                    btn.className = 'cb-tenor-btn py-2.5 rounded-xl text-sm font-bold bg-emerald-600 text-white border border-emerald-600 shadow-sm theme-transition cursor-pointer';
+                } else {
+                    btn.className = 'cb-tenor-btn py-2.5 rounded-xl text-sm font-bold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 theme-transition cursor-pointer';
+                }
+            });
+            autoApplySavedPosPrice();
+            calculateCashback();
+        }
+
+        function calculateCashback() {
+            const presetSelect = document.getElementById('cbPackagePreset');
+            const selectedOption = presetSelect ? presetSelect.options[presetSelect.selectedIndex] : null;
+            const selectedId = selectedOption ? selectedOption.getAttribute('data-id') : '';
+            const isXlUltra = selectedId === 'xl-ultra';
+            const isManualCb = selectedId === '' || presetSelect.value === 'custom';
+            const isUnlocked = isXlUltra || isManualCb;
+            const currentContext = isXlUltra ? 'xl-ultra' : (isManualCb ? 'manual' : 'locked');
+            let defaultState = null;
+            if (currentContext !== state.lastCbPpnContext) {
+                defaultState = isXlUltra ? false : true;
+                state.lastCbPpnContext = currentContext;
+            }
+            updatePpnToggleLock('cbPpnToggle', 'cbPpnToggleLabel', 'cbPpnLockIcon', isUnlocked, defaultState);
+            const includePpn = isUnlocked ? document.getElementById('cbPpnToggle').checked : true;
+            const normalBase = state.cbNormalPrice || 0;
+            const posPrice = state.cbPosPrice || 0;
+            const tenor = state.cbTenor;
+
+            const ppnPerMonth = includePpn ? normalBase * 0.11 : 0;
+            const normalPlusPpn = normalBase + ppnPerMonth;
+            const totalNormalTenor = normalPlusPpn * tenor;
+            const cashback = Math.max(0, totalNormalTenor - posPrice);
+            const rawDiff = totalNormalTenor - posPrice;
+
+            state.cbLastCashback = Math.round(cashback);
+
+            document.getElementById('cbFormulaText').innerHTML = includePpn
+                ? '<span class="font-semibold">Cashback</span> = (Harga Normal Paket + PPN 11%) × Tenor − Harga Promo di POS'
+                : '<span class="font-semibold">Cashback</span> = (Harga Normal Paket × Tenor) − Harga Promo di POS <span class="text-amber-700 font-semibold">(Tanpa PPN 11%)</span>';
+
+            document.getElementById('cbPpnRow').classList.toggle('hidden', !includePpn);
+            document.getElementById('cbResNormalFinalLabel').textContent = includePpn
+                ? 'Paket Normal (+PPN 11%) / Bln'
+                : 'Paket Normal (Tanpa PPN) / Bln';
+
+            document.getElementById('cbStatusBadge').textContent = `Tenor ${tenor} Bulan`;
+            document.getElementById('cbResultDisplay').textContent = formatRp(rawDiff < 0 ? rawDiff : cashback);
+            document.getElementById('cbResNormal').textContent = formatRp(normalBase);
+            document.getElementById('cbResPpn').textContent = `+ ${formatRp(ppnPerMonth)}`;
+            document.getElementById('cbResNormalPlusPpn').textContent = formatRp(normalPlusPpn);
+            document.getElementById('cbResTenorNum').textContent = tenor;
+            document.getElementById('cbResTotalNormal').textContent = formatRp(totalNormalTenor);
+            document.getElementById('cbResPosPrice').textContent = `- ${formatRp(posPrice)}`;
+            document.getElementById('cbResFinalCashback').textContent = formatRp(rawDiff < 0 ? rawDiff : cashback);
+
+            const subtitle = document.getElementById('cbSubtitle');
+            if (rawDiff < 0) {
+                subtitle.textContent = includePpn
+                    ? 'Harga POS lebih tinggi dari total paket normal (+PPN 11%).'
+                    : 'Harga POS lebih tinggi dari total paket normal (tanpa PPN 11%).';
+            } else {
+                subtitle.textContent = 'Siap langsung dipakai di kalkulator bundling HP.';
+            }
+        }
+
+        function applyCashbackToMain() {
+            state.cashback = Math.max(0, state.cbLastCashback);
+            state.tenor = state.cbTenor;
+            document.getElementById('cashbackInput').value = formatRp(state.cashback, false);
+
+            const presetSelect = document.getElementById('cbPackagePreset');
+            const selectedOption = presetSelect.options[presetSelect.selectedIndex];
+            const targetOp = selectedOption ? selectedOption.getAttribute('data-op') : null;
+            const targetPkgId = selectedOption ? selectedOption.getAttribute('data-id') : null;
+
+            if (targetOp === 'im3' && targetPkgId) {
+                state.selectedIm3Id = targetPkgId;
+                setOperator('im3');
+                showToast(`Cashback ${formatRp(state.cashback)} & paket IM3 diterapkan!`);
+            } else if (targetOp === 'xl' && targetPkgId) {
+                state.selectedXlId = targetPkgId;
+                setOperator('xl');
+                showToast(`Cashback ${formatRp(state.cashback)} & paket XL PRIO diterapkan!`);
+            } else if (targetOp === 'manual') {
+                document.getElementById('manualPackagePrice').value = formatRp(state.cbNormalPrice || 0, false);
+                setOperator('manual');
+                showToast(`Cashback ${formatRp(state.cashback)} & harga manual diterapkan!`);
+            } else {
+                setOperator(state.lastBundlingOp || 'im3');
+                showToast(`Cashback ${formatRp(state.cashback)} berhasil diterapkan!`);
+            }
+        }
+
+        function renderPackages() {
+            const grid = document.getElementById('packageGrid');
+            const manualArea = document.getElementById('manualInputArea');
+            const xlAlert = document.getElementById('xlUnavailableAlert');
+
+            if (state.operator === 'manual') {
+                grid.classList.add('hidden');
+                manualArea.classList.remove('hidden');
+                xlAlert.classList.add('hidden');
+                return;
+            }
+
+            grid.classList.remove('hidden');
+            manualArea.classList.add('hidden');
+
+            if (state.operator === 'im3') {
+                xlAlert.classList.add('hidden');
+                grid.innerHTML = IM3_PACKAGES.map(pkg => {
+                    const isSelected = pkg.id === state.selectedIm3Id;
+                    const activeClasses = isSelected
+                        ? 'border-amber-500 bg-amber-50/70 ring-2 ring-amber-400/40'
+                        : 'border-slate-200 bg-white hover:border-amber-300 hover:bg-slate-50';
+                    const newBadge = pkg.isNew
+                        ? `<span class="text-[10px] font-extrabold uppercase bg-orange-500 text-white px-1.5 py-0.5 rounded">NEW</span>`
+                        : '';
+                    return `
+                        <button type="button" onclick="selectPackage('${pkg.id}')"
+                            class="text-left p-3.5 rounded-xl border theme-transition cursor-pointer flex flex-col justify-between gap-2 ${activeClasses}">
+                            <div class="flex items-start justify-between gap-2">
+                                <div>
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="font-bold text-sm text-slate-900">${pkg.name}</span>
+                                        ${newBadge}
+                                    </div>
+                                    <span class="text-[11px] text-slate-500 font-medium">${pkg.benefits[0].value} Utama + ${pkg.benefits[1].value} 5G</span>
+                                </div>
+                                ${isSelected ? '<i data-lucide="check-circle-2" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>' : ''}
+                            </div>
+                            <div class="flex items-baseline justify-between pt-1 border-t border-slate-200/60">
+                                <span class="text-sm font-extrabold ${isSelected ? 'text-amber-700' : 'text-slate-800'}">${formatRp(pkg.price)}</span>
+                                <span class="text-[10px] font-medium text-slate-500">/30 hari (excl. PPN)</span>
+                            </div>
+                        </button>
+                    `;
+                }).join('');
+            } else if (state.operator === 'xl') {
+                grid.innerHTML = XL_PACKAGES.map(pkg => {
+                    const isSelected = pkg.id === state.selectedXlId;
+                    const tenorData = pkg.tenorPrices[state.tenor];
+                    const isAvailable = tenorData !== null;
+                    const activeClasses = isSelected
+                        ? 'border-blue-600 bg-blue-50/70 ring-2 ring-blue-400/40'
+                        : 'border-slate-200 bg-white hover:border-blue-300 hover:bg-slate-50';
+
+                    return `
+                        <button type="button" onclick="selectPackage('${pkg.id}')"
+                            class="text-left p-3.5 rounded-xl border theme-transition cursor-pointer flex flex-col justify-between gap-2 ${activeClasses} ${!isAvailable ? 'opacity-75' : ''}">
+                            <div class="flex items-start justify-between gap-2">
+                                <div>
+                                    <div class="flex items-center gap-1.5 flex-wrap">
+                                        <span class="font-bold text-sm text-slate-900">${pkg.name}</span>
+                                        <span class="text-[10px] font-bold bg-blue-100 text-blue-700 px-1.5 py-0.5 rounded">${pkg.totalLabel}</span>
+                                    </div>
+                                </div>
+                                ${isSelected ? '<i data-lucide="check-circle-2" class="w-4 h-4 text-blue-600 shrink-0 mt-0.5"></i>' : ''}
+                            </div>
+                            <div class="pt-1 border-t border-slate-200/60">
+                                ${isAvailable
+                                    ? `<div class="flex items-baseline justify-between">
+                                            <span class="text-sm font-extrabold ${isSelected ? 'text-blue-700' : 'text-slate-800'}">${formatRp(tenorData.monthly)}<span class="text-[10px] font-medium text-slate-500">/bln</span></span>
+                                            <span class="text-[10px] font-medium text-slate-500">(excl. PPN)</span>
+                                       </div>
+                                       <div class="text-[10px] text-slate-500 mt-0.5">Final ${state.tenor} bln: <strong>${formatRp(tenorData.final)}</strong> (excl. PPN)</div>`
+                                    : `<div class="text-[11px] font-semibold text-amber-700 flex items-center gap-1">
+                                            <i data-lucide="info" class="w-3.5 h-3.5 shrink-0"></i>
+                                            Tidak tersedia tenor ${state.tenor} bln
+                                       </div>
+                                       <div class="text-[10px] text-slate-500 mt-0.5">Reguler: ${formatRp(pkg.regularPrice)}/bln</div>`
+                                }
+                            </div>
+                        </button>
+                    `;
+                }).join('');
+            }
+
+            lucide.createIcons();
+        }
+
+        function getCurrentPackageData() {
+            const xlAlert = document.getElementById('xlUnavailableAlert');
+            const xlAlertText = document.getElementById('xlUnavailableText');
+
+            if (state.operator === 'im3') {
+                const pkg = IM3_PACKAGES.find(p => p.id === state.selectedIm3Id) || IM3_PACKAGES[4];
+                return {
+                    name: `IM3 ${pkg.name}`,
+                    shortBadge: pkg.totalLabel,
+                    baseMonthlyPrice: pkg.price,
+                    benefits: pkg.benefits
+                };
+            }
+
+            if (state.operator === 'xl') {
+                const pkg = XL_PACKAGES.find(p => p.id === state.selectedXlId) || XL_PACKAGES[3];
+                const tenorData = pkg.tenorPrices[state.tenor];
+                if (tenorData) {
+                    xlAlert.classList.add('hidden');
+                    return {
+                        name: `XL ${pkg.name}`,
+                        shortBadge: `${pkg.totalLabel}`,
+                        baseMonthlyPrice: tenorData.monthly,
+                        xlFinalPrice: tenorData.final,
+                        benefits: pkg.benefits
+                    };
+                } else {
+                    xlAlert.classList.remove('hidden');
+                    xlAlertText.textContent = `Paket ${pkg.name} tidak tersedia untuk tenor ${state.tenor} bulan. Perhitungan di samping menggunakan harga bulanan reguler (${formatRp(pkg.regularPrice)}/bln) sebagai referensi.`;
+                    return {
+                        name: `XL ${pkg.name} (Ref. Reguler)`,
+                        shortBadge: `${pkg.totalLabel}`,
+                        baseMonthlyPrice: pkg.regularPrice,
+                        benefits: pkg.benefits
+                    };
+                }
+            }
+
+            const customName = document.getElementById('manualPackageName').value.trim() || 'Paket Kustom';
+            const customPrice = parseNumberInput(document.getElementById('manualPackagePrice').value);
+            return {
+                name: customName,
+                shortBadge: 'Input Manual',
+                baseMonthlyPrice: customPrice,
+                benefits: [
+                    { icon: 'sliders-horizontal', label: 'Tipe Paket', value: 'Kustom / Bebas' },
+                    { icon: 'tag', label: 'Harga Dasar', value: formatRp(customPrice) + ' /bln' }
+                ]
+            };
+        }
+
+        function calculateAll() {
+            const isXlUltra = state.operator === 'xl' && state.selectedXlId === 'xl-ultra';
+            const isManual = state.operator === 'manual';
+            const isUnlocked = isXlUltra || isManual;
+            const currentContext = isXlUltra ? 'xl-ultra' : (isManual ? 'manual' : 'locked');
+            let defaultState = null;
+            if (currentContext !== state.lastMainPpnContext) {
+                defaultState = isXlUltra ? false : true;
+                state.lastMainPpnContext = currentContext;
+            }
+            updatePpnToggleLock('ppnToggle', 'ppnToggleLabel', 'ppnLockIcon', isUnlocked, defaultState);
+            const includePpn = isUnlocked ? document.getElementById('ppnToggle').checked : true;
+            const pkg = getCurrentPackageData();
+
+            const hargaHp = state.hargaHp || 0;
+            const cashback = state.cashback || 0;
+            const basePaket = pkg.baseMonthlyPrice || 0;
+            const ppnNominal = includePpn ? basePaket * 0.11 : 0;
+            const finalPaket = basePaket + ppnNominal;
+
+            const isHpZeroMode = hargaHp === 0;
+            const hargaPaketAwal = finalPaket * state.tenor;
+            const hargaPaketSetelahCashback = Math.max(0, hargaPaketAwal - cashback);
+            const totalKeseluruhan = isHpZeroMode
+                ? hargaPaketSetelahCashback
+                : (Math.max(0, hargaHp - cashback) + hargaPaketAwal);
+            const netHp = isHpZeroMode ? hargaPaketSetelahCashback : Math.max(0, hargaHp - cashback);
+            const cicilanHp = isHpZeroMode ? 0 : (netHp / state.tenor);
+            const totalPerBulan = isHpZeroMode
+                ? (totalKeseluruhan / state.tenor)
+                : (cicilanHp + finalPaket);
+
+            document.getElementById('miniNetHpLabel').textContent = isHpZeroMode
+                ? 'Harga Paket Setelah Cashback'
+                : 'Harga HP Setelah Cashback';
+            document.getElementById('miniNetHpPrice').textContent = formatRp(netHp);
+
+            const toggleMonthlyBtn = document.getElementById('toggleMonthlyBtn');
+            if (toggleMonthlyBtn) {
+                toggleMonthlyBtn.textContent = isHpZeroMode ? 'PAKET PERBULAN' : 'HP + PAKET PERBULAN';
+            }
+
+            document.getElementById('summaryBadge').textContent = isHpZeroMode
+                ? '(Total Paket − Cashback) ÷ Tenor'
+                : (includePpn ? 'HP + Paket (+PPN 11%)' : 'HP + Paket (Belum PPN)');
+            document.getElementById('totalPerMonthDisplay').textContent = formatRp(totalPerBulan);
+            document.getElementById('selectedPackageLabel').textContent = pkg.name;
+            document.getElementById('selectedTenorLabel').textContent = `Tenor ${state.tenor} Bulan`;
+
+            document.getElementById('labelHargaHpAwal').textContent = isHpZeroMode
+                ? 'Harga Paket Awal'
+                : 'Harga HP Awal';
+            document.getElementById('labelHargaHpNet').textContent = isHpZeroMode
+                ? 'Harga Paket Setelah Cashback'
+                : 'Harga HP Setelah Cashback';
+
+            document.getElementById('resHargaHp').textContent = formatRp(isHpZeroMode ? hargaPaketAwal : hargaHp);
+            document.getElementById('resCashback').textContent = `- ${formatRp(cashback)}`;
+            document.getElementById('resNetHp').textContent = formatRp(netHp);
+
+            const labelCicilanHp = document.getElementById('labelCicilanHp');
+            if (isHpZeroMode) {
+                labelCicilanHp.textContent = `Harga Paket (${state.tenor} bln)`;
+                document.getElementById('resCicilanHp').textContent = formatRp(hargaPaketAwal);
+            } else {
+                labelCicilanHp.innerHTML = `Cicilan HP / Bulan (<span id="resTenorNum">${state.tenor}</span> bln)`;
+                document.getElementById('resCicilanHp').textContent = formatRp(cicilanHp);
+            }
+            document.getElementById('resPaketBase').textContent = formatRp(basePaket);
+
+            const ppnRow = document.getElementById('ppnRow');
+            if (includePpn) {
+                ppnRow.classList.remove('hidden');
+                document.getElementById('resPpnNominal').textContent = `+ ${formatRp(ppnNominal)}`;
+                document.getElementById('resPaketFinalLabel').textContent = 'Harga Paket (+ PPN 11%)';
+            } else {
+                ppnRow.classList.add('hidden');
+                document.getElementById('resPaketFinalLabel').textContent = 'Harga Paket (Tanpa PPN)';
+            }
+            document.getElementById('resPaketFinal').textContent = formatRp(finalPaket);
+
+            document.getElementById('resTenorTotalNum').textContent = state.tenor;
+            document.getElementById('resTotalKeseluruhan').textContent = formatRp(totalKeseluruhan);
+
+            document.getElementById('benefitBadge').textContent = pkg.shortBadge;
+            const benefitContent = document.getElementById('benefitContent');
+            benefitContent.innerHTML = pkg.benefits.map(b => `
+                <div class="flex items-center justify-between py-2 px-3 rounded-xl bg-slate-50 border border-slate-100">
+                    <div class="flex items-center gap-2.5 text-slate-600">
+                        <i data-lucide="${b.icon}" class="w-4 h-4 text-slate-400 shrink-0"></i>
+                        <span class="font-medium">${b.label}</span>
+                    </div>
+                    <span class="font-bold text-slate-900 text-right pl-2">${b.value}</span>
+                </div>
+            `).join('');
+
+            const coverageAction = document.getElementById('coverageAreaAction');
+            if (coverageAction) {
+                if (state.operator === 'im3') {
+                    coverageAction.className = 'pt-1';
+                    coverageAction.innerHTML = `
+                        <a href="https://www.nperf.com/id/map/ID/-/15411.IM3/signal?ll=-6.301990283092568&lg=106.41751706600189&zoom=10"
+                            target="_blank" rel="noopener noreferrer"
+                            class="w-full py-2.5 px-4 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition">
+                            <i data-lucide="map-pin" class="w-4 h-4 shrink-0"></i>
+                            <span>Cek Coverage Area</span>
+                            <i data-lucide="external-link" class="w-3.5 h-3.5 shrink-0"></i>
+                        </a>
+                    `;
+                } else if (state.operator === 'xl') {
+                    coverageAction.className = 'pt-1';
+                    coverageAction.innerHTML = `
+                        <a href="https://www.nperf.com/id/map/ID/-/2992.XL/signal?ll=-6.488573477761573&lg=106.65995657444002&zoom=9"
+                            target="_blank" rel="noopener noreferrer"
+                            class="w-full py-2.5 px-4 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition">
+                            <i data-lucide="map-pin" class="w-4 h-4 shrink-0"></i>
+                            <span>Cek Coverage Area</span>
+                            <i data-lucide="external-link" class="w-3.5 h-3.5 shrink-0"></i>
+                        </a>
+                    `;
+                } else {
+                    coverageAction.className = 'hidden pt-1';
+                    coverageAction.innerHTML = '';
+                }
+            }
+
+            window.lastCalc = {
+                hargaHp, cashback, netHp, tenor: state.tenor, cicilanHp,
+                basePaket, ppnNominal, finalPaket, includePpn,
+                totalPerBulan, totalKeseluruhan, pkg
+            };
+
+            lucide.createIcons();
+        }
+
+        function copyToWhatsApp() {
+            const c = window.lastCalc;
+            if (!c) return;
+
+            const ppnText = c.includePpn
+                ? `• PPN 11% : ${formatRp(c.ppnNominal)}\n• Paket / Bulan (+PPN) : *${formatRp(c.finalPaket)}*`
+                : `• Status PPN : _Belum termasuk PPN 11%_`;
+
+            const benefitLines = c.pkg.benefits
+                .filter(b => b.value && b.value !== '-')
+                .map(b => `  - ${b.label}: ${b.value}`)
+                .join('\n');
+
+            const totalKeseluruhanLine = state.showTotalKeseluruhan
+                ? `\n_(Estimasi total ${c.tenor} bulan: ${formatRp(c.totalKeseluruhan)})_`
+                : '';
+
+            const text =
+`*SIMULASI BUNDLING HP + ${c.pkg.name.toUpperCase()}*
+━━━━━━━━━━━━━━━━━━
+• Harga HP Awal : ${formatRp(c.hargaHp)}
+• Cashback : - ${formatRp(c.cashback)}
+• *Harga HP Setelah Cashback* : *${formatRp(c.netHp)}*
+• Tenor : ${c.tenor} Bulan
+• Cicilan HP / Bulan : *${formatRp(c.cicilanHp)}*
+
+*Rincian Paket:*
+• Paket : ${c.pkg.name}
+• Harga Paket (sblm PPN) : ${formatRp(c.basePaket)}/bln
+${ppnText}
+
+━━━━━━━━━━━━━━━━━━
+🔥 *TOTAL BAYAR / BULAN* : *${formatRp(c.totalPerBulan)}/bln*${totalKeseluruhanLine}
+
+*Benefit Paket:*
+${benefitLines}
+
+_Harga dan ketersediaan paket dapat berubah sewaktu-waktu._`;
+
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.left = '-9999px';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast('Rincian berhasil disalin! Siap kirim ke WhatsApp.');
+            } catch (err) {
+                showToast('Gagal menyalin, silakan coba lagi.');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = msg;
+            toast.classList.remove('hidden', 'toast-animate');
+            void toast.offsetWidth;
+            toast.classList.add('toast-animate');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2650);
+        }
+
+        function resetDefaults() {
+            state.hargaHp = 0;
+            state.tenor = 24;
+            state.selectedIm3Id = 'im3-175';
+            state.selectedXlId = 'xl-ultra';
+            state.cashback = 0;
+
+            state.lastMainPpnContext = '';
+            document.getElementById('hargaHpInput').value = '';
+            document.getElementById('cashbackInput').value = '0';
+            document.getElementById('ppnToggle').checked = true;
+
+            applyTheme();
+            autoFillMainCashbackFromPos();
+            renderPackages();
+            calculateAll();
+            showToast('Dikembalikan ke pengaturan awal.');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadPosPrices();
+            setupPwaManifest();
+            hideInstallButtonIfStandalone();
+            setupCurrencyInput('hargaHpInput', 'hargaHp', calculateAll);
+            setupCurrencyInput('cashbackInput', 'cashback', calculateAll);
+            setupCurrencyInput('manualPackagePrice', null, calculateAll);
+            setupCurrencyInput('cbNormalPriceInput', 'cbNormalPrice', () => {
+                document.getElementById('cbPackagePreset').value = 'custom';
+                calculateCashback();
+            });
+            setupCurrencyInput('cbPosPriceInput', 'cbPosPrice', calculateCashback);
+
+            document.getElementById('manualPackageName').addEventListener('input', calculateAll);
+
+            document.getElementById('hargaHpInput').value = state.hargaHp > 0 ? formatRp(state.hargaHp, false) : '';
+            document.getElementById('cashbackInput').value = formatRp(state.cashback, false);
+            document.getElementById('cbNormalPriceInput').value = formatRp(state.cbNormalPrice, false);
+            document.getElementById('cbPosPriceInput').value = formatRp(state.cbPosPrice, false);
+
+            lastPosSnapshot = JSON.stringify(posPrices);
+            applyTheme();
+            autoFillMainCashbackFromPos();
+            renderPackages();
+            calculateAll();
+            calculateCashback();
+            startAutoSyncPos();
+        });
+    </script>
+<style>@view-transition{navigation:auto}#keHome{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:45;background:#12285a;color:#fff;border:2px solid #d9b640;border-radius:99px;padding:11px 18px;font:700 14px system-ui,sans-serif;box-shadow:0 6px 18px #0005;cursor:pointer;width:auto}body{padding-bottom:80px}#installAppBtn,#pasang,#info{display:none!important}</style>
+<button type="button" id="keHome">⌂ Home</button>
+<script>document.getElementById("keHome").onclick=function(){var dari;try{dari=sessionStorage.getItem("dariHome")}catch(e){}if(dari&&history.length>1)history.back();else location.replace("./")}</script>
+</body>
+</html>

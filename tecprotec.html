@@ -1,0 +1,181 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#12285a"><title>TecProtec – Cek Harga & Simulasi</title>
+<style>
+:root{color-scheme:light;--bg:#f3f4fb;--card:#fff;--ink:#181a35;--mut:#5d6080;--ac:#4b2fc9;--line:#dddff0;--ok:#0b7a4b;--bad:#b4233a}
+
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+main{max-width:680px;margin:auto;padding:16px}h1{margin:4px 0;color:var(--ac)}h2{font-size:17px;margin:0 0 8px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+input,select,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px}
+input[type=text],select{width:100%}input[type=checkbox]{width:auto}#harga{font-size:22px;font-weight:700}
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.g button b{display:block}.g button.on{background:var(--ac);color:var(--card);border-color:var(--ac)}
+label.r{display:flex;gap:8px;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}label.r span:first-of-type{flex:1}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.vs div{border:1px solid var(--line);border-radius:12px;padding:10px}.vs b{font-size:20px;display:block}
+small,.mut{color:var(--mut)}li{margin:4px 0}#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin-top:10px}
+#list img{width:100%;border-radius:10px}.form{display:grid;gap:8px}a{color:var(--ac)}
+
+body{background:linear-gradient(160deg,#e8fbff,#b9e4f4 35%,#9fc3e8 65%,#d7f3ee);background-attachment:fixed;--ac:#14638c;--card:#ffffffd9;--line:#a9d6e8}
+
+header{text-align:center;color:#fff;border-radius:18px;padding:18px;background:linear-gradient(120deg,#0e5a80,#2f9fc4,#6ec9d0,#3f6fb0,#0e5a80);background-size:300%;animation:es 10s linear infinite}
+header h1{color:#fff}header svg{animation:apung 3s ease-in-out infinite}
+@keyframes es{to{background-position:300%}}@keyframes apung{50%{transform:translateY(-8px)}}
+section{animation:masuk .6s both;box-shadow:0 8px 24px #12285a22}@keyframes masuk{from{opacity:0;transform:translateY(20px)}}
+.d{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.d label{flex:1}.d select{width:70px}
+.d svg{flex:none}.d.on svg{animation:getar .5s linear 3}@keyframes getar{25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+.retak{stroke-dasharray:80;animation:retak 2s ease infinite alternate}@keyframes retak{from{stroke-dashoffset:80}}
+.kedip{animation:kedip 1s steps(2) infinite}@keyframes kedip{50%{opacity:.15}}
+.naik{animation:naik 1.8s ease-out infinite}@keyframes naik{to{transform:translateY(-12px);opacity:0}}
+.utama{background:var(--ac);color:var(--card);font-weight:700}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+fieldset{border:1px solid var(--line);border-radius:12px;margin:10px 0}
+body{background:#fff;--ink:#111a30;--mut:#55607a;--ac:#12285a;--card:#fff;--line:#e6dcc0;--ok:#12285a;--bad:#9a7410;color:var(--ink)}
+header{background:linear-gradient(120deg,#0b1a3a,#12285a,#1f3c7d,#0b1a3a);background-size:300%}
+
+.bar{margin:10px 0;font-size:13px}.bar i{display:block;height:16px;width:0;border-radius:8px;transition:width 1.2s cubic-bezier(.2,.8,.2,1);background:linear-gradient(90deg,#12285a,#9a7410)}.bar.t i{background:var(--bad)}
+#tanpa{color:var(--bad)}#pakai{color:var(--ac)}
+#fix{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:10px 0}#fix figure{margin:0;text-align:center}.fix .pecah,.fix .tameng{animation:4s infinite}.pecah{animation-name:pecah!important}.tameng{animation-name:tameng!important;transform-origin:24px 30px}
+@keyframes pecah{0%,35%{opacity:1}55%,92%{opacity:0}100%{opacity:1}}
+@keyframes tameng{0%,25%{opacity:0;transform:scale(2)}45%,88%{opacity:1;transform:scale(1)}100%{opacity:0}}
+.tbh{display:flex;align-items:center;gap:4px}.tbh button{padding:6px 10px;font-size:13px;color:var(--ac);border-color:var(--ac);white-space:nowrap}
+:root{color-scheme:light}body{background:#fff}h1,h2,legend{color:#12285a}header h1{color:#fff}section{border-color:#12285a33}input[type=checkbox]{accent-color:#12285a}
+#fix svg{width:64px;height:86px}
+header{border-bottom:5px solid #c9a227}header h1{color:#e8c95a}section{border-color:#c9a22799;border-top:3px solid #c9a227}.utama{border-color:#c9a227}.bar i{background:linear-gradient(90deg,#12285a,#2c4d94)}.bar.t i{background:linear-gradient(90deg,#9a7410,#d9b640)}
+.bar.t i{background:linear-gradient(90deg,#800f2f,#b8405e)}#tanpa{color:#800f2f}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:right;white-space:nowrap}td input{width:92px;padding:5px}
+</style></head><body><main>
+<header><svg id="hero" width="90" height="120"></svg><h1>TecProtec</h1><div>HP jatuh? Tenang, perbaikan tanpa batas · by bolttech</div>
+<p><button id="pasang">📲 Install Aplikasi</button></p><small id="info" style="color:#fff"></small></header>
+
+<section><h2>1. Harga HP (harga akhir invoice, setelah diskon)</h2>
+<input type="text" id="harga" inputmode="numeric" placeholder="Rp 0">
+<p id="band" class="mut">Masukkan harga HP.</p><div class="g" id="tenor"></div>
+<label class="r"><input type="checkbox" id="ip18"><span>iPhone 18 Series + Flagship Forever<br><small>12 bln tambah Rp 499.000; 24 & 36 bln sudah termasuk</small></span></label></section>
+
+<section><details open><summary><b>Tabel harga & band</b></summary>
+<div style="overflow-x:auto"><table id="tabel"></table></div>
+<div class="form"><button type="button" id="edit">✏️ Edit harga</button><input type="password" id="pinH" placeholder="PIN" hidden><button type="button" id="simpanH" class="utama" hidden>Simpan ke Google Sheet</button><small id="msgH"></small></div></details></section>
+
+<section><h2>2. Benefit yang didapat</h2><ul id="benefit"></ul></section>
+
+<section><h2>3. Pakai vs tanpa TecProtec</h2>
+<small>Jumlah klaim otomatis ikut tenor (1 tahun = 1x). Beberapa kerusakan sekaligus tetap dihitung 1 klaim.</small><div id="rusak"></div>
+<div id="fix"></div>
+<div class="bar">Pakai TecProtec<i id="bp"></i></div><div class="bar t">Tanpa TecProtec<i id="bt"></i></div>
+<div class="vs"><div>Pakai TecProtec<b id="pakai">–</b><small id="d1"></small></div><div>Tanpa TecProtec<b id="tanpa">–</b><small id="d2"></small></div></div>
+<p id="hemat"></p>
+<small>TecProtec dibayar 1x di awal, lalu 5% dari harga HP setiap klaim, apapun kerusakannya. Biaya tanpa TecProtec hanya estimasi. Yang ditanggung: kerusakan fisik & cairan tidak disengaja; cacat pabrik atau aus karena pemakaian belum tentu ditanggung.</small></section>
+
+<section><h2>4. Cara klaim</h2><ol>
+<li><b>Ajukan</b> lewat <a href="https://device.bolttech.id/service-request" target="_blank">device.bolttech.id/service-request</a> atau ERASPACE, pilih jenis kerusakan. <b>Maksimal 3 hari kalender</b> sejak kejadian.</li>
+<li><b>Approval</b> 1 hari kerja setelah daftar; info biaya lewat email/SMS.</li>
+<li><b>Bayar</b> biaya layanan 5% dari harga perangkat di invoice.</li>
+<li><b>Dijemput</b> gratis, maks. 1 hari kerja setelah pembayaran terverifikasi.</li>
+<li><b>Diperbaiki</b>, estimasi 7–10 hari kerja tergantung lokasi.</li>
+<li><b>Diantar</b> kembali, garansi perbaikan 90 hari.</li></ol>
+<p><b>Sebelum dijemput:</b> backup data, logout semua akun, cabut SIM card. Kalau tidak bisa diperbaiki, diganti unit sama/setara sesuai S&K (bisa tanpa box & aksesori).</p></section>
+
+<section><h2>5. Bukti klaim customer</h2>
+<div id="list">Memuat...</div>
+<h2 style="margin-top:16px">Kirim testimoni</h2><div class="form">
+<input type="file" id="foto" accept="image/*" multiple>
+<input type="text" id="nama" maxlength="50" placeholder="Nama customer (mis. Kak R.)">
+<input type="text" id="ket" maxlength="300" placeholder="HP, kerusakan, hasil klaim">
+<input type="password" id="pin" placeholder="PIN sales">
+<button id="simpan" class="utama">Kirim ke Google Drive</button><small id="msg">Minta izin customer dulu, tutup nomor HP dan IMEI di foto.</small></div></section>
+<small>Harga & ketentuan mengikuti materi training Desember 2026; S&K resmi berlaku.</small>
+</main><script src="config.js"></script>
+<script>
+const API=window.API_URL||"";
+let BAND=[[2e6,199,399,499],[3e6,299,499,599],[4e6,399,699,899],[5e6,499,849,1199],[1e7,699,1199,1599],[15e6,1249,2149,2999],[2e7,1749,2999,3999],[35e6,2499,3999,5999],[5e7,3799,5999,8999],[75e6,5499,8749,12999],[1e8,7699,12249,17999]].map(([m,...p])=>[m,...p.map(x=>x*1000)]);
+const DMG=[["Layar",30],["Baterai",20],["Mesin",40],["Speaker",10]];
+const $=id=>document.getElementById(id),rp=n=>"Rp "+Math.round(n).toLocaleString("id-ID");
+let tenor=36;
+const hp=isi=>`<svg width="48" height="64" viewBox="0 0 48 64" aria-hidden="true"><rect x="6" y="2" width="36" height="60" rx="7" fill="#0b1a3a" stroke="#c9a227" stroke-width="2"/><rect x="10" y="8" width="28" height="46" rx="2" fill="#eef2fb"/>${isi}</svg>`;
+const retak='<path class="retak" d="M22 28L11 14M22 28L37 17M22 28L13 45M22 28L35 50M22 28L28 9" fill="none" stroke="#0b1a3a" stroke-width="1.6"/>';
+const ART=[retak,
+'<rect x="15" y="24" width="18" height="11" fill="none" stroke="#9a7410" stroke-width="2"/><path d="M34 27v5" stroke="#9a7410" stroke-width="3"/><rect class="kedip" x="17" y="26" width="4" height="7" fill="#9a7410"/>',
+'<rect x="16" y="28" width="16" height="16" fill="#9a7410"/><path d="M12 32h4M12 40h4M32 32h4M32 40h4" stroke="#0b1a3a" stroke-width="2"/><g class="naik" fill="#6b7690"><circle cx="20" cy="23" r="4"/><circle cx="28" cy="19" r="5"/></g>',
+'<path d="M14 27h6l8-7v22l-8-7h-6z" fill="#0b1a3a"/><path class="kedip" d="M31 25l7 12M38 25l-7 12" stroke="#9a7410" stroke-width="2.5"/>'];
+$("hero").setAttribute("viewBox","0 0 48 64");$("hero").innerHTML=hp(retak).replace(/^<svg[^>]*>|<\/svg>$/g,"");
+const jml=DMG.map((_,i)=>i?0:3); // awal: tenor 36 bln
+$("rusak").innerHTML=DMG.map(([n,p],i)=>`<div class="d">${hp(ART[i])}<label><input type="checkbox" ${i?"":"checked"}> ${n} rusak (${p}%)<br><b class="n">–</b></label><div class="tbh"><button type="button" data-i="${i}" data-a="-1" aria-label="Kurangi klaim ${n}">−</button><span></span><button type="button" data-i="${i}" data-a="1">+ Klaim</button></div></div>`).join("");
+$("rusak").onclick=e=>{const t=e.target;if(!t.dataset.a)return;const i=t.dataset.i;jml[i]=jml[i]?Math.max(1,Math.min(9,jml[i]+ +t.dataset.a)):tenor/12;hitung()};
+$("rusak").onchange=e=>{const d=[...$("rusak").children].indexOf(e.target.closest(".d"));jml[d]=e.target.checked?tenor/12:0;hitung()};
+let raf,kunci;
+const perisai='<g class="tameng"><path d="M24 17l12 5c0 11-4 17-12 21-8-4-12-10-12-21z" fill="#12285a"/><path d="M18 29l4 5 8-9" stroke="#e8c95a" stroke-width="3" fill="none"/></g>';
+function animasi(){const k=jml.map(x=>x?1:0).join("");if(k==kunci)return;kunci=k;
+ $("fix").innerHTML=DMG.map(([n],i)=>jml[i]?`<figure>${hp(`<g class="pecah">${ART[i]}</g>`+perisai).replace('<svg ','<svg class="fix" ')}<figcaption>${n}</figcaption></figure>`:"").join("")||"<small>Ceklis kerusakan untuk lihat animasinya.</small>"}
+function hitung(){
+ const h=+$("harga").value.replace(/\D/g,""),i=h>1e6?BAND.findIndex(b=>h<=b[0]):-1,ff=$("ip18").checked;
+ const prem=t=>BAND[i][t/12]+(ff&&t==12?499000:0);
+ $("band").textContent=!h?"Masukkan harga HP.":i<0?"Harga di luar band (di atas Rp 1.000.000 s/d "+rp(BAND[BAND.length-1][0])+").":"Band "+(i+1)+" · pilih tenor:";
+ $("tenor").innerHTML=i<0?"":[12,24,36].map(t=>`<button class="${t==tenor?"on":""}" data-t="${t}">${t} bln<b>${rp(prem(t))}</b><small style="color:inherit">±${rp(prem(t)/(t*30))}/hari</small></button>`).join("");
+ let n=0,b=0;const rinci=[];
+ document.querySelectorAll("#rusak .d").forEach((d,k)=>{const x=jml[k],[nm,p]=DMG[k],biaya=h*p/100;
+  d.classList.toggle("on",x>0);d.querySelector("input").checked=x>0;d.querySelector(".n").textContent=h?rp(biaya):"–";d.querySelector(".tbh span").textContent=x?x+"×":"";d.querySelector('[data-a="-1"]').hidden=x<2;
+  if(x){n=Math.max(n,x);b+=biaya*x;rinci.push(`${nm} ${x}× = ${rp(biaya*x)}`)}});
+ animasi();
+ const ok=i>=0&&n>0,a=ok?prem(tenor)+h*.05*n:0;if(!ok)b=0;
+ $("pakai").textContent=ok?rp(a):"–";$("tanpa").textContent=ok?rp(b):"–";
+ $("d1").innerHTML=ok?`TecProtec (1x): ${rp(prem(tenor))}<br>+ ${n} klaim × ${rp(h*.05)} (5%)`:"";
+ $("d2").innerHTML=ok?rinci.join("<br>"):"";
+ const s=$("hemat"),maks=Math.max(a,b)||1;$("bp").style.width=a/maks*100+"%";$("bt").style.width=b/maks*100+"%";cancelAnimationFrame(raf);s.textContent=!ok?"Isi harga dan pilih minimal satu kerusakan.":b>a?"Lebih hemat "+rp(b-a)+" pakai TecProtec":"Untuk skenario ini selisihnya "+rp(a-b)+" lebih mahal; nilai TecProtec ada di proteksi untuk kejadian berikutnya.";
+ s.style.cssText="font-weight:700;color:var("+(b>a?"--ok":"--mut")+")";
+ if(b>a&&!matchMedia("(prefers-reduced-motion:reduce)").matches){let mulai;const jalan=t=>{mulai??=t;const k=Math.min(1,(t-mulai)/900);s.textContent="Lebih hemat "+rp((b-a)*k)+" pakai TecProtec";if(k<1)raf=requestAnimationFrame(jalan)};raf=requestAnimationFrame(jalan)}
+ const m=tenor/12;
+ $("benefit").innerHTML=["<b>Unlimited Repair</b>: kerusakan fisik & cairan tidak disengaja",
+ "Biaya layanan cuma 5% dari harga perangkat tiap perbaikan","Antar jemput gratis se-Indonesia","Garansi 90 hari setelah perbaikan","Berlaku di luar negeri hingga 60 hari",
+ m>1?`Perpanjangan garansi ${tenor-12} bulan setelah garansi pabrik habis`:"",
+ `<b>Khusus smartphone:</b> Siber Proteksi ID Protection ${m*6} bulan (notifikasi data bocor)`,
+ m>1?`<b>Khusus smartphone:</b> tambahan periode ${m==2?3:6} bulan (total ${tenor+(m==2?3:6)} bulan)`:"",
+ m>1?"<b>Khusus smartphone:</b> sisa periode bisa ditransfer ke HP baru (S&K)":"",
+ ff?"<b>Flagship Forever:</b> buyback dijamin 50% untuk upgrade iPhone, mulai bulan ke-7 s/d 12 bulan, biaya 5%":""].filter(Boolean).map(t=>"<li>"+t+"</li>").join("");
+}
+$("harga").oninput=e=>{const v=e.target.value.replace(/\D/g,"");e.target.value=v?rp(+v):"";hitung()};
+$("tenor").onclick=e=>{const b=e.target.closest("button");if(b){tenor=+b.dataset.t;jml.forEach((x,k)=>{if(x)jml[k]=tenor/12});hitung()}};
+["ip18"].forEach(id=>$(id).onchange=hitung);hitung();
+
+let edit=false,cap="";
+const angka=v=>+String(v).replace(/\D/g,"");
+function tabel(){$("tabel").innerHTML="<tr><th>Band</th><th>Harga HP</th><th>12 bln</th><th>24 bln</th><th>36 bln</th></tr>"+BAND.map((r,i)=>{const min=i?BAND[i-1][0]+1:1000001,sel=(v,k)=>edit?`<input inputmode="numeric" data-r="${i}" data-k="${k}" value="${v}" aria-label="Band ${i+1} kolom ${k+1}">`:rp(v);return `<tr><th>${i+1}</th><td>${rp(min)} –<br>${sel(r[0],0)}</td>${[1,2,3].map(k=>`<td>${sel(r[k],k)}</td>`).join("")}</tr>`}).join("")}
+function modeEdit(v){edit=v;$("edit").textContent=v?"Batal":"✏️ Edit harga";$("pinH").hidden=$("simpanH").hidden=!v;tabel()}
+function pakaiHarga(h){if(!Array.isArray(h)||!h.length)return;BAND=h;if(!edit)tabel();hitung()}
+$("edit").onclick=()=>{$("msgH").textContent="";modeEdit(!edit);if(!edit)tampil()};
+$("simpanH").onclick=async()=>{const m=$("msgH");if(!API){m.textContent="Google Sheet belum disambungkan.";return}
+ const h=BAND.map(r=>[...r]);document.querySelectorAll("#tabel input").forEach(e=>h[e.dataset.r][e.dataset.k]=angka(e.value));
+ $("simpanH").disabled=true;m.textContent="Menyimpan...";
+ try{const r=await(await fetch(API,{method:"POST",body:JSON.stringify({app:"tec",action:"harga",pin:$("pinH").value,harga:h})})).json();if(!r.ok)throw Error(r.error);
+ BAND=h;try{localStorage.setItem("tp-harga",JSON.stringify(h))}catch(e){}modeEdit(false);hitung();m.textContent="Tersimpan. HP tim ikut update."}catch(e){m.textContent="Gagal: "+e.message}
+ $("simpanH").disabled=false};
+try{const h=JSON.parse(localStorage.getItem("tp-harga"));if(h)pakaiHarga(h)}catch(e){}
+tabel();
+async function tampil(){const L=$("list");if(!API){L.textContent="Google Drive belum disambungkan.";return}
+ try{const D=await(await fetch(API+"?app=tec&t="+Date.now())).json();
+ if(!edit){pakaiHarga(D.harga);try{localStorage.setItem("tp-harga",JSON.stringify(D.harga))}catch(e){}}
+ const baru=JSON.stringify(D.testimoni);if(baru===cap)return;cap=baru;L.textContent=D.testimoni.length?"":"Belum ada testimoni.";
+ D.testimoni.forEach(o=>{const d=document.createElement("div"),im=new Image,b=document.createElement("b"),p=document.createElement("p");im.referrerPolicy="no-referrer";im.loading="lazy";im.alt="Foto klaim";im.src="https://drive.google.com/thumbnail?sz=w800&id="+encodeURIComponent(o.id);b.textContent=o.nama;p.textContent=o.ket;d.append(im,b,p);L.append(d)})}
+ catch(e){if(!cap)L.textContent="Gagal memuat testimoni. Cek internet."}}
+setInterval(()=>{if(!document.hidden)tampil()},30000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)tampil()});
+const kecil=f=>new Promise((ok,no)=>{const im=new Image,u=URL.createObjectURL(f);im.onload=()=>{const k=Math.min(1,1200/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL("image/jpeg",.8))};im.onerror=no;im.src=u});
+$("simpan").onclick=async()=>{const F=[...$("foto").files],m=$("msg");if(!API||!F.length){m.textContent=API?"Pilih foto dulu.":"Google Drive belum disambungkan.";return}
+ $("simpan").disabled=true;m.textContent="Mengirim...";
+ try{for(const f of F){const r=await(await fetch(API,{method:"POST",body:JSON.stringify({app:"tec",action:"testimoni",pin:$("pin").value,nama:$("nama").value,ket:$("ket").value,img:await kecil(f)})})).json();if(!r.ok)throw Error(r.error)}
+ m.textContent="Terkirim ke Drive.";$("foto").value=$("nama").value=$("ket").value="";tampil()}catch(e){m.textContent="Gagal: "+e.message}
+ $("simpan").disabled=false};
+tampil();
+
+let janji;const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1),tombol=$("pasang");
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+if(matchMedia("(display-mode: standalone)").matches||navigator.standalone)tombol.hidden=true;
+const ingat=v=>{try{v?localStorage.setItem("tp-pasang","1"):localStorage.removeItem("tp-pasang")}catch(e){}};
+try{if(localStorage.getItem("tp-pasang"))tombol.hidden=true}catch(e){}
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();janji=e;ingat(false);tombol.hidden=false});
+addEventListener("appinstalled",()=>{ingat(true);tombol.hidden=true;$("info").textContent="Aplikasi terpasang."});
+tombol.onclick=()=>{if(janji){janji.prompt();janji=null;return}
+ if(ios)$("info").textContent="iPhone: tap tombol Share, lalu 'Add to Home Screen' (Tambah ke Layar Utama).";
+ else if(/Android/.test(ua)&&(!/Chrome/.test(ua)||/; wv\)|SamsungBrowser|OPR|FBAN|Instagram|Line\//.test(ua))){$("info").textContent="Membuka di Chrome, lalu tap Install lagi.";location.href="intent://"+location.host+location.pathname+"#Intent;scheme=https;package=com.android.chrome;end"}
+ else $("info").textContent="Buka menu browser (⋮) lalu pilih Install aplikasi. Kalau tidak ada, buka link ini di Chrome.";};
+</script><style>@view-transition{navigation:auto}#keHome{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:45;background:#12285a;color:#fff;border:2px solid #d9b640;border-radius:99px;padding:11px 18px;font:700 14px system-ui,sans-serif;box-shadow:0 6px 18px #0005;cursor:pointer;width:auto}body{padding-bottom:80px}#installAppBtn,#pasang,#info{display:none!important}</style>
+<button type="button" id="keHome">⌂ Home</button>
+<script>document.getElementById("keHome").onclick=function(){var dari;try{dari=sessionStorage.getItem("dariHome")}catch(e){}if(dari&&history.length>1)history.back();else location.replace("./")}</script>
+</body></html>
