@@ -224,16 +224,21 @@ function skala(n){var l=s;s=Math.max(1,Math.min(5,n));x*=s/l;y*=s/l;pasang()}
 function sembunyi(){Z.hidden=true;P.clear();I.removeAttribute("src")}
 function tutup(){if(history.state&&history.state.zoom)history.back();else sembunyi()}
 addEventListener("popstate",sembunyi);
-document.getElementById("list").addEventListener("click",function(e){if(e.target.tagName!="IMG")return;I.src=e.target.src;I.src=e.target.src.replace("sz=w800","sz=w2000");s=1;x=y=0;pasang();Z.hidden=false;history.pushState({zoom:1},"")});
+var L=document.getElementById("list"),ke=0,awal=0,cubit=false,C=document.createElement("div");C.id="ket2";Z.append(C);
+function lihat(k){var F=L.querySelectorAll("img"),N=F.length;if(!N)return;ke=(k+N)%N;var f=F[ke],d=f.parentNode;I.src=f.src.replace("sz=w800","sz=w2000");s=1;x=y=0;pasang();
+C.textContent=[(ke+1)+" / "+N].concat([].map.call(d.querySelectorAll("b,p"),function(e){return e.textContent}).filter(Boolean)).join(" · ")}
+L.addEventListener("click",function(e){if(e.target.tagName!="IMG")return;lihat([].indexOf.call(L.querySelectorAll("img"),e.target));Z.hidden=false;history.pushState({zoom:1},"")});
+function susun(){var N=L.querySelectorAll("img").length,k=N<=4?2:N<=9?3:N<=20?4:5;L.style.setProperty("--k",k);L.classList.toggle("kecil",k>3)}
+new MutationObserver(susun).observe(L,{childList:true});susun();
 Z.addEventListener("click",function(e){var z=e.target.dataset.z;if(z=="x")tutup();else if(z)skala(z=="+"?s*1.5:s/1.5)});
-I.addEventListener("pointerdown",function(e){I.setPointerCapture(e.pointerId);P.set(e.pointerId,[e.clientX,e.clientY]);if(P.size==1)geser=0});
+I.addEventListener("pointerdown",function(e){I.setPointerCapture(e.pointerId);P.set(e.pointerId,[e.clientX,e.clientY]);if(P.size==1){geser=0;awal=e.clientX;cubit=false}else cubit=true});
 I.addEventListener("pointermove",function(e){var a=P.get(e.pointerId);if(!a)return;var dx=e.clientX-a[0],dy=e.clientY-a[1];
 if(P.size==2){var b;P.forEach(function(v,k){if(k!=e.pointerId)b=v});var d0=Math.hypot(a[0]-b[0],a[1]-b[1]),d1=Math.hypot(e.clientX-b[0],e.clientY-b[1]);if(d0)skala(s*d1/d0);geser=99}else{x+=dx;y+=dy;geser+=Math.abs(dx)+Math.abs(dy);pasang()}
 P.set(e.pointerId,[e.clientX,e.clientY])});
-I.addEventListener("pointerup",function(e){P.delete(e.pointerId);if(geser<10&&!P.size){var n=Date.now();if(n-tap<300){skala(s>1?1:2.5);tap=0}else tap=n}});
+I.addEventListener("pointerup",function(e){P.delete(e.pointerId);var g=e.clientX-awal;if(s==1&&!cubit&&!P.size&&Math.abs(g)>50){tap=0;lihat(ke+(g<0?1:-1));return}if(geser<10&&!P.size){var n=Date.now();if(n-tap<300){skala(s>1?1:2.5);tap=0}else tap=n}});
 I.addEventListener("pointercancel",function(e){P.delete(e.pointerId)});
 Z.addEventListener("wheel",function(e){e.preventDefault();skala(e.deltaY<0?s*1.2:s/1.2)},{passive:false});
-addEventListener("keydown",function(e){if(e.key=="Escape")tutup()});
+addEventListener("keydown",function(e){if(e.key=="Escape")tutup();if(!Z.hidden&&e.key=="ArrowRight")lihat(ke+1);if(!Z.hidden&&e.key=="ArrowLeft")lihat(ke-1)});
 })()</script>
 <script>(function(){
 var D=[["P","Perbaikan Tanpa Batas","🛠️",["Semua perangkat (HP, tablet, smartwatch, TV, laptop), rusak berapa kali pun","Kerusakan fisik & cairan yang tidak disengaja; cacat pabrik tidak termasuk","Biaya layanan 5% dari harga perangkat tiap perbaikan"]],
@@ -303,4 +308,6 @@ T.addEventListener("click",function(e){var h=e.target.closest("th");if(!h||h.tex
 })()</script>
 <script>(function(){var d=document.querySelector("#pasti details");if(d)d.addEventListener("toggle",function(){if(d.open)return;document.getElementById("materi").innerHTML="";[].forEach.call(document.getElementById("huruf").children,function(b){b.className=""})})})()</script>
 <style>#cek{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}#cek label{display:flex;justify-content:center;align-items:center;gap:6px;padding:11px 4px;border:2px solid #c9a227;border-radius:12px;font-weight:800;color:#12285a;cursor:pointer}#cek label:has(:checked){background:#12285a;color:#e8c95a}#cek input{width:18px;height:18px;accent-color:#c9a227}</style>
+<style>#list{grid-template-columns:repeat(var(--k,2),minmax(0,1fr))}#list.kecil{gap:7px}#list.kecil b,#list.kecil p{display:none}#list.kecil img{border-radius:8px}
+#ket2{position:absolute;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top,0px));color:#fff;text-align:center;font-weight:700;pointer-events:none;text-shadow:0 1px 4px #000}</style>
 </body></html>
