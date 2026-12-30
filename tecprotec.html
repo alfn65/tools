@@ -137,7 +137,7 @@ $("tenor").onclick=e=>{const b=e.target.closest("button");if(b){tenor=+b.dataset
 let edit=false,cap="";
 const angka=v=>+String(v).replace(/\D/g,"");
 function tabel(){$("tabel").innerHTML="<tr><th>Band</th><th>Harga HP</th><th>12 bln</th><th>24 bln</th><th>36 bln</th></tr>"+BAND.map((r,i)=>{const min=i?BAND[i-1][0]+1:1000001,sel=(v,k)=>edit?`<input inputmode="numeric" data-r="${i}" data-k="${k}" value="${v}" aria-label="Band ${i+1} kolom ${k+1}">`:rp(v);return `<tr><th>${i+1}</th><td>${rp(min)} –<br>${sel(r[0],0)}</td>${[1,2,3].map(k=>`<td>${sel(r[k],k)}</td>`).join("")}</tr>`}).join("")}
-function modeEdit(v){edit=v;$("edit").textContent=v?"Batal":"✏️ Edit harga";$("pinH").hidden=$("simpanH").hidden=!v;tabel()}
+function modeEdit(v){edit=v;$("edit").textContent=v?"Batal":"Harga Tecprotec Terupdate";$("pinH").hidden=$("simpanH").hidden=!v;tabel()}
 function pakaiHarga(h){if(!Array.isArray(h)||!h.length)return;BAND=h;if(!edit)tabel();hitung()}
 $("edit").onclick=()=>{$("msgH").textContent="";modeEdit(!edit);if(!edit)tampil()};
 $("simpanH").onclick=async()=>{const m=$("msgH");if(!API){m.textContent="Google Sheet belum disambungkan.";return}
