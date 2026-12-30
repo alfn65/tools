@@ -161,7 +161,7 @@ function tabel(){$("tabel").innerHTML="<tr><th>Band</th><th>Harga HP</th><th>12 
 
 function tandai(){const h=+$("harga").value.replace(/\D/g,""),i=h?(h>1e6?BAND.findIndex(b=>h<=b[0]):-1):pilih;$("tabel").dataset.baris=i;
  document.querySelectorAll("#tabel td[data-t]").forEach(c=>c.classList.toggle("pilih",+c.dataset.b===i&&+c.dataset.t===tenor));
- $("pilihan").innerHTML=i<0?"Tap band di tabel.":"Band "+(i+1)+[12,24,36].map(n=>{const v=BAND[i][n/12]+($("ip18").checked&&n==12?499000:0);return `<br><span style="${n==tenor?"background:#c9a227;border-radius:8px;padding:2px 8px":""}">${n} bln: ${rp(v)} ÷ ${n} = ${rp(v/n)}/bulan</span>`}).join("")}
+ $("pilihan").innerHTML=i<0?"Tap band di tabel.":"Band "+(i+1)+[12,24,36].map(n=>{const v=BAND[i][n/12]+($("ip18").checked&&n==12?499000:0);return `<br><span style="${n==tenor?"background:#c9a227;border-radius:8px;padding:2px 8px":""}">${rp(v)} ÷ ${n} = ${rp(v/n)}/bulan</span>`}).join("")}
 function pilihSel(e){const r=e.target.closest("tr");if(!r||!r.rowIndex||edit)return;const c=e.target.closest("td[data-t]");
  pilih=r.rowIndex-1;if(c){tenor=+c.dataset.t;jml.forEach((x,k)=>{if(x)jml[k]=tenor/12})}
  $("harga").value="";$("msgH").textContent="";hitung()}
