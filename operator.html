@@ -1698,12 +1698,15 @@
                         <button type="button" onclick="selectPackage('${pkg.id}')"
                             class="text-left p-3.5 rounded-xl border theme-transition cursor-pointer flex flex-col justify-between gap-2 ${activeClasses}">
                             <div class="flex items-start justify-between gap-2">
-                                <div>
-                                    <div class="flex items-center gap-1.5">
-                                        <span class="font-bold text-sm text-slate-900">${pkg.name}</span>
-                                        ${newBadge}
+                                <div class="flex items-center gap-2.5 min-w-0">
+                                    <div class="pkg-illus shrink-0" aria-hidden="true">${getPackageAnimSvg(pkg, 'im3')}</div>
+                                    <div class="min-w-0">
+                                        <div class="flex items-center gap-1.5 flex-wrap">
+                                            <span class="font-bold text-sm text-slate-900">${pkg.name}</span>
+                                            ${newBadge}
+                                        </div>
+                                        <span class="text-[11px] text-slate-500 font-medium">${pkg.benefits[0].value} Utama + ${pkg.benefits[1].value} 5G</span>
                                     </div>
-                                    <span class="text-[11px] text-slate-500 font-medium">${pkg.benefits[0].value} Utama + ${pkg.benefits[1].value} 5G</span>
                                 </div>
                                 ${isSelected ? '<i data-lucide="check-circle-2" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>' : ''}
                             </div>
@@ -1727,10 +1730,13 @@
                         <button type="button" onclick="selectPackage('${pkg.id}')"
                             class="text-left p-3.5 rounded-xl border theme-transition cursor-pointer flex flex-col justify-between gap-2 ${activeClasses} ${!isAvailable ? 'opacity-75' : ''}">
                             <div class="flex items-start justify-between gap-2">
-                                <div>
-                                    <div class="flex items-center gap-1.5 flex-wrap">
-                                        <span class="font-bold text-sm text-slate-900">${pkg.name}</span>
-                                        <span class="text-[10px] font-bold bg-blue-100 text-blue-700 px-1.5 py-0.5 rounded">${pkg.totalLabel}</span>
+                                <div class="flex items-center gap-2.5 min-w-0">
+                                    <div class="pkg-illus shrink-0" aria-hidden="true">${getPackageAnimSvg(pkg, 'xl')}</div>
+                                    <div class="min-w-0">
+                                        <div class="flex items-center gap-1.5 flex-wrap">
+                                            <span class="font-bold text-sm text-slate-900">${pkg.name}</span>
+                                            <span class="text-[10px] font-bold bg-blue-100 text-blue-700 px-1.5 py-0.5 rounded">${pkg.totalLabel}</span>
+                                        </div>
                                     </div>
                                 </div>
                                 ${isSelected ? '<i data-lucide="check-circle-2" class="w-4 h-4 text-blue-600 shrink-0 mt-0.5"></i>' : ''}
@@ -1806,6 +1812,161 @@
                     { icon: 'tag', label: 'Harga Dasar', value: formatRp(customPrice) + ' /bln' }
                 ]
             };
+        }
+
+        function getPackageAnimSvg(pkg, op) {
+            if (op === 'im3') {
+                const tier = pkg.price >= 500000 ? 'crown' : pkg.price >= 200000 ? 'vip' : pkg.price >= 150000 ? 'roam' : 'basic';
+                if (tier === 'crown') {
+                    return `<svg viewBox="0 0 44 44" class="w-10 h-10 ben-svg pkg-crown" fill="none">
+                        <rect x="2" y="2" width="40" height="40" rx="12" fill="#fef3c7"/>
+                        <path class="crown-bob" d="M10 29l2-13 6 5 4-8 4 8 6-5 2 13H10z" fill="#f59e0b" stroke="#b45309" stroke-width="1.8" stroke-linejoin="round"/>
+                        <rect x="10" y="30" width="24" height="3" rx="1.5" fill="#d97706"/>
+                        <circle class="sp-mini" cx="22" cy="11" r="2" fill="#fde047"/>
+                    </svg>`;
+                }
+                if (tier === 'vip') {
+                    return `<svg viewBox="0 0 44 44" class="w-10 h-10 ben-svg pkg-bolt" fill="none">
+                        <rect x="2" y="2" width="40" height="40" rx="12" fill="#ffedd5"/>
+                        <circle class="core-dot" cx="22" cy="22" r="13" fill="#fed7aa" fill-opacity=".6"/>
+                        <path class="bolt-zap" d="M24 8l-10 15h8l-2 13 10-15h-8l2-13z" fill="#f97316" stroke="#c2410c" stroke-width="1.6" stroke-linejoin="round"/>
+                    </svg>`;
+                }
+                if (tier === 'roam') {
+                    return `<svg viewBox="0 0 44 44" class="w-10 h-10 ben-svg ben-plane" fill="none">
+                        <rect x="2" y="2" width="40" height="40" rx="12" fill="#fef9c3"/>
+                        <circle cx="22" cy="22" r="11" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="3 3"/>
+                        <g class="plane-fly">
+                            <path d="M32 13l-18 6 5 2 3 6 2-5 8-9z" fill="#ea580c" stroke="#9a3412" stroke-width="1.4" stroke-linejoin="round"/>
+                        </g>
+                    </svg>`;
+                }
+                return `<svg viewBox="0 0 44 44" class="w-10 h-10 ben-svg ben-layers" fill="none">
+                    <rect x="2" y="2" width="40" height="40" rx="12" fill="#fef3c7"/>
+                    <path class="lay-b" d="M12 27l10 5 10-5" stroke="#d97706" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path class="lay-m" d="M12 22l10 5 10-5" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path class="lay-t" d="M22 11l10 5.5-10 5.5-10-5.5L22 11z" fill="#fbbf24" stroke="#b45309" stroke-width="1.8" stroke-linejoin="round"/>
+                </svg>`;
+            }
+            // XL PRIO
+            if (pkg.id === 'xl-ultra') {
+                return `<svg viewBox="0 0 44 44" class="w-10 h-10 ben-svg ben-radio" fill="none">
+                    <rect x="2" y="2" width="40" height="40" rx="12" fill="#dbeafe"/>
+                    <path class="wave-out" d="M10 14a16 16 0 0 1 0 16M34 14a16 16 0 0 0 0 16" stroke="#3b82f6" stroke-width="2.2" stroke-linecap="round"/>
+                    <path class="wave-in" d="M14 17a11 11 0 0 1 0 10M30 17a11 11 0 0 0 0 10" stroke="#1d4ed8" stroke-width="2.2" stroke-linecap="round"/>
+                    <text x="22" y="25" text-anchor="middle" font-size="10" font-weight="900" fill="#1e3a8a" font-family="Inter,sans-serif">5G+</text>
+                </svg>`;
+            }
+            if (pkg.id === 'xl-150') {
+                return `<svg viewBox="0 0 44 44" class="w-10 h-10 ben-svg ben-spark" fill="none">
+                    <rect x="2" y="2" width="40" height="40" rx="12" fill="#e0e7ff"/>
+                    <path class="sp-main" d="M22 9l2.6 7.8L32 19.5l-7.4 2.7L22 30l-2.6-7.8L12 19.5l7.4-2.7L22 9z" fill="#6366f1" stroke="#3730a3" stroke-width="1.5" stroke-linejoin="round"/>
+                    <path class="sp-mini" d="M32 27l1 3 3 1-3 1-1 3-1-3-3-1 3-1 1-3z" fill="#3b82f6"/>
+                </svg>`;
+            }
+            return `<svg viewBox="0 0 44 44" class="w-10 h-10 ben-svg ben-layers" fill="none">
+                <rect x="2" y="2" width="40" height="40" rx="12" fill="#dbeafe"/>
+                <path class="lay-b" d="M13 26v4c0 2.2 4 4 9 4s9-1.8 9-4v-4" stroke="#1d4ed8" stroke-width="2" fill="#93c5fd" fill-opacity=".45"/>
+                <path class="lay-m" d="M13 20v4c0 2.2 4 4 9 4s9-1.8 9-4v-4" stroke="#2563eb" stroke-width="2" fill="#60a5fa" fill-opacity=".55"/>
+                <ellipse class="lay-t" cx="22" cy="15" rx="9" ry="4" fill="#3b82f6" stroke="#1e40af" stroke-width="1.8"/>
+            </svg>`;
+        }
+
+        function getBenefitAnimSvg(icon) {
+            const svgs = {
+                layers: `<svg viewBox="0 0 40 40" class="w-9 h-9 ben-svg ben-layers" fill="none">
+                    <rect x="2" y="2" width="36" height="36" rx="10" fill="#fef3c7"/>
+                    <path class="lay-b" d="M10 25l10 5 10-5" stroke="#d97706" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path class="lay-m" d="M10 20l10 5 10-5" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path class="lay-t" d="M20 9l10 5.5-10 5.5-10-5.5L20 9z" fill="#fbbf24" stroke="#b45309" stroke-width="1.8" stroke-linejoin="round"/>
+                </svg>`,
+                database: `<svg viewBox="0 0 40 40" class="w-9 h-9 ben-svg ben-layers" fill="none">
+                    <rect x="2" y="2" width="36" height="36" rx="10" fill="#dbeafe"/>
+                    <path class="lay-b" d="M11 24v4c0 2.2 4 4 9 4s9-1.8 9-4v-4" stroke="#1d4ed8" stroke-width="2" fill="#93c5fd" fill-opacity=".4"/>
+                    <path class="lay-m" d="M11 18v4c0 2.2 4 4 9 4s9-1.8 9-4v-4" stroke="#2563eb" stroke-width="2" fill="#60a5fa" fill-opacity=".5"/>
+                    <ellipse class="lay-t" cx="20" cy="14" rx="9" ry="4" fill="#3b82f6" stroke="#1e40af" stroke-width="1.8"/>
+                </svg>`,
+                radio: `<svg viewBox="0 0 40 40" class="w-9 h-9 ben-svg ben-radio" fill="none">
+                    <rect x="2" y="2" width="36" height="36" rx="10" fill="#ffedd5"/>
+                    <path class="wave-out" d="M9 13a15 15 0 0 1 0 14M31 13a15 15 0 0 0 0 14" stroke="#f97316" stroke-width="2" stroke-linecap="round"/>
+                    <path class="wave-in" d="M13 16a10 10 0 0 1 0 8M27 16a10 10 0 0 0 0 8" stroke="#ea580c" stroke-width="2" stroke-linecap="round"/>
+                    <circle class="core-dot" cx="20" cy="20" r="3.5" fill="#ea580c"/>
+                    <text x="20" y="34" text-anchor="middle" font-size="7" font-weight="800" fill="#c2410c" font-family="Inter,sans-serif">5G</text>
+                </svg>`,
+                globe: `<svg viewBox="0 0 40 40" class="w-9 h-9 ben-svg ben-globe" fill="none">
+                    <rect x="2" y="2" width="36" height="36" rx="10" fill="#e0f2fe"/>
+                    <g class="globe-spin">
+                        <circle cx="20" cy="20" r="10.5" fill="#38bdf8" fill-opacity=".28" stroke="#0284c7" stroke-width="2"/>
+                        <ellipse cx="20" cy="20" rx="5" ry="10.5" stroke="#0284c7" stroke-width="1.7"/>
+                        <path d="M10 16h20M10 24h20" stroke="#0284c7" stroke-width="1.5"/>
+                    </g>
+                </svg>`,
+                plane: `<svg viewBox="0 0 40 40" class="w-9 h-9 ben-svg ben-plane" fill="none">
+                    <rect x="2" y="2" width="36" height="36" rx="10" fill="#ccfbf1"/>
+                    <path d="M7 29c5-4 13-6 26-8" stroke="#5eead4" stroke-width="2" stroke-dasharray="3 3" stroke-linecap="round"/>
+                    <g class="plane-fly">
+                        <path d="M30 12l-18 6 5 2 3 6 2-5 8-9z" fill="#0d9488" stroke="#115e59" stroke-width="1.4" stroke-linejoin="round"/>
+                    </g>
+                </svg>`,
+                phone: `<svg viewBox="0 0 40 40" class="w-9 h-9 ben-svg ben-phone" fill="none">
+                    <rect x="2" y="2" width="36" height="36" rx="10" fill="#dcfce7"/>
+                    <g class="phone-ring">
+                        <path d="M14.5 11.5c.8-.5 1.8-.3 2.3.5l1.6 2.8c.4.7.2 1.6-.5 2l-1.4.9a10.5 10.5 0 0 0 5.8 5.8l.9-1.4c.4-.7 1.3-.9 2-.5l2.8 1.6c.8.5 1 1.5.5 2.3l-1 1.6c-.8 1.3-2.4 1.9-3.9 1.4-6.4-2.1-11.1-6.8-13.2-13.2-.5-1.5.1-3.1 1.4-3.9l1.7-.9z" fill="#22c55e" stroke="#15803d" stroke-width="1.5"/>
+                    </g>
+                    <path class="phone-wave" d="M23 11a7 7 0 0 1 6 6" stroke="#16a34a" stroke-width="2" stroke-linecap="round"/>
+                </svg>`,
+                'message-square': `<svg viewBox="0 0 40 40" class="w-9 h-9 ben-svg ben-chat" fill="none">
+                    <rect x="2" y="2" width="36" height="36" rx="10" fill="#ede9fe"/>
+                    <path d="M10 13a3 3 0 0 1 3-3h14a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3h-8l-5 4v-4h-1a3 3 0 0 1-3-3V13z" fill="#a78bfa" stroke="#6d28d9" stroke-width="1.8" stroke-linejoin="round"/>
+                    <circle class="dot-1" cx="15.5" cy="18" r="1.7" fill="#fff"/>
+                    <circle class="dot-2" cx="20" cy="18" r="1.7" fill="#fff"/>
+                    <circle class="dot-3" cx="24.5" cy="18" r="1.7" fill="#fff"/>
+                </svg>`,
+                'map-pin': `<svg viewBox="0 0 40 40" class="w-9 h-9 ben-svg ben-pin" fill="none">
+                    <rect x="2" y="2" width="36" height="36" rx="10" fill="#ffe4e6"/>
+                    <ellipse class="pin-shadow" cx="20" cy="30" rx="6" ry="2.2" fill="#fda4af"/>
+                    <g class="pin-bounce">
+                        <path d="M20 9c-4.7 0-8.5 3.6-8.5 8 0 6 8.5 12.5 8.5 12.5S28.5 23 28.5 17c0-4.4-3.8-8-8.5-8z" fill="#f43f5e" stroke="#be123c" stroke-width="1.6"/>
+                        <circle cx="20" cy="17" r="3" fill="#fff"/>
+                    </g>
+                </svg>`,
+                infinity: `<svg viewBox="0 0 40 40" class="w-9 h-9 ben-svg ben-inf" fill="none">
+                    <rect x="2" y="2" width="36" height="36" rx="10" fill="#e0e7ff"/>
+                    <path class="inf-path" d="M13 20c0-2.8 2.2-5 5-5 3 0 5 10 8 10 2.8 0 5-2.2 5-5s-2.2-5-5-5c-3 0-5 10-8 10-2.8 0-5-2.2-5-5z" stroke="#4f46e5" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>`,
+                sparkles: `<svg viewBox="0 0 40 40" class="w-9 h-9 ben-svg ben-spark" fill="none">
+                    <rect x="2" y="2" width="36" height="36" rx="10" fill="#fef9c3"/>
+                    <path class="sp-main" d="M19 8l2.2 6.8L28 17l-6.8 2.2L19 26l-2.2-6.8L10 17l6.8-2.2L19 8z" fill="#facc15" stroke="#ca8a04" stroke-width="1.4" stroke-linejoin="round"/>
+                    <path class="sp-mini" d="M29 24l1 3 3 1-3 1-1 3-1-3-3-1 3-1 1-3z" fill="#f59e0b"/>
+                </svg>`,
+                ticket: `<svg viewBox="0 0 40 40" class="w-9 h-9 ben-svg ben-ticket" fill="none">
+                    <rect x="2" y="2" width="36" height="36" rx="10" fill="#fce7f3"/>
+                    <g class="ticket-wiggle">
+                        <path d="M9 14a2 2 0 0 1 2-2h18a2 2 0 0 1 2 2v3a3 3 0 0 0 0 6v3a2 2 0 0 1-2 2H11a2 2 0 0 1-2-2v-3a3 3 0 0 0 0-6v-3z" fill="#f472b6" stroke="#be185d" stroke-width="1.6"/>
+                        <path d="M23 13v14" stroke="#fff" stroke-width="1.8" stroke-dasharray="2.5 2.5"/>
+                    </g>
+                </svg>`,
+                'play-circle': `<svg viewBox="0 0 40 40" class="w-9 h-9 ben-svg ben-play" fill="none">
+                    <rect x="2" y="2" width="36" height="36" rx="10" fill="#fee2e2"/>
+                    <circle class="play-ring" cx="20" cy="20" r="10.5" fill="#ef4444" stroke="#b91c1c" stroke-width="1.6"/>
+                    <path class="play-tri" d="M17.5 15.2l8 4.8-8 4.8v-9.6z" fill="#fff"/>
+                </svg>`,
+                'sliders-horizontal': `<svg viewBox="0 0 40 40" class="w-9 h-9 ben-svg ben-layers" fill="none">
+                    <rect x="2" y="2" width="36" height="36" rx="10" fill="#e2e8f0"/>
+                    <path d="M11 15h18M11 20h18M11 25h18" stroke="#64748b" stroke-width="2" stroke-linecap="round"/>
+                    <circle class="lay-t" cx="16" cy="15" r="2.6" fill="#334155"/>
+                    <circle class="lay-m" cx="25" cy="20" r="2.6" fill="#334155"/>
+                    <circle class="lay-b" cx="19" cy="25" r="2.6" fill="#334155"/>
+                </svg>`,
+                tag: `<svg viewBox="0 0 40 40" class="w-9 h-9 ben-svg ben-ticket" fill="none">
+                    <rect x="2" y="2" width="36" height="36" rx="10" fill="#dcfce7"/>
+                    <g class="ticket-wiggle">
+                        <path d="M11 12h9l9 9-9 9-9-9v-9z" fill="#34d399" stroke="#047857" stroke-width="1.6" stroke-linejoin="round"/>
+                        <circle cx="15.5" cy="16.5" r="1.8" fill="#fff"/>
+                    </g>
+                </svg>`
+            };
+            return svgs[icon] || svgs.sparkles;
         }
 
         function calculateAll() {
@@ -1895,12 +2056,12 @@
             document.getElementById('benefitBadge').textContent = pkg.shortBadge;
             const benefitContent = document.getElementById('benefitContent');
             benefitContent.innerHTML = pkg.benefits.map(b => `
-                <div class="flex items-center justify-between py-2 px-3 rounded-xl bg-slate-50 border border-slate-100">
-                    <div class="flex items-center gap-2.5 text-slate-600">
-                        <i data-lucide="${b.icon}" class="w-4 h-4 text-slate-400 shrink-0"></i>
-                        <span class="font-medium">${b.label}</span>
+                <div class="benefit-card-3d flex items-center justify-between gap-2 py-2.5 px-3 rounded-xl bg-slate-50 border border-slate-200/80 shadow-sm">
+                    <div class="benefit-layer flex items-center gap-3 text-slate-700 min-w-0">
+                        <div class="benefit-illus shrink-0" aria-hidden="true">${getBenefitAnimSvg(b.icon)}</div>
+                        <span class="font-medium leading-snug">${b.label}</span>
                     </div>
-                    <span class="font-bold text-slate-900 text-right pl-2">${b.value}</span>
+                    <span class="benefit-layer font-extrabold text-slate-900 text-right pl-2 shrink-0">${b.value}</span>
                 </div>
             `).join('');
 
@@ -2082,6 +2243,62 @@ if(kanan[0])lipat(kanan[0],"Hasil Cashback",false);
   .sig-bars{display:inline-flex;align-items:flex-end;gap:2px;height:14px;flex:none}
   .sig-bars i{width:3px;background:currentColor;border-radius:1px;transform-origin:bottom;animation:sigBar .5s ease-out backwards}
   @keyframes sigBar{from{transform:scaleY(.1);opacity:.2}}
+  /* === GAMBAR ANIMASI BENEFIT (SVG) === */
+  .benefit-illus{display:inline-flex;align-items:center;justify-content:center;border-radius:10px;filter:drop-shadow(0 3px 6px rgba(15,23,42,.10))}
+  .ben-svg{display:block;overflow:visible}
+  /* Layers & Database float */
+  .ben-layers .lay-t{animation:layFloat 2.2s ease-in-out infinite}
+  .ben-layers .lay-m{animation:layFloat 2.2s ease-in-out .25s infinite}
+  .ben-layers .lay-b{animation:layFloat 2.2s ease-in-out .5s infinite}
+  @keyframes layFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+  /* Radio / 5G waves */
+  .ben-radio .wave-in{animation:radPulse 1.5s ease-in-out infinite}
+  .ben-radio .wave-out{animation:radPulse 1.5s ease-in-out .35s infinite}
+  .ben-radio .core-dot{transform-origin:20px 20px;animation:corePop 1.5s ease-in-out infinite}
+  @keyframes radPulse{0%,100%{opacity:.25}50%{opacity:1}}
+  @keyframes corePop{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+  /* Globe spin */
+  .ben-globe .globe-spin{transform-origin:20px 20px;animation:globeBob 4s ease-in-out infinite}
+  @keyframes globeBob{0%,100%{transform:rotate(-8deg) scale(1)}50%{transform:rotate(8deg) scale(1.06)}}
+  /* Plane flying */
+  .ben-plane .plane-fly{transform-origin:20px 20px;animation:planeFly 2.4s ease-in-out infinite}
+  @keyframes planeFly{0%,100%{transform:translate(-2px,2px) rotate(-4deg)}50%{transform:translate(2.5px,-2.5px) rotate(4deg)}}
+  /* Phone ringing */
+  .ben-phone .phone-ring{transform-origin:20px 20px;animation:phoneRing 2.1s ease-in-out infinite}
+  .ben-phone .phone-wave{animation:radPulse 1.05s ease-in-out infinite}
+  @keyframes phoneRing{0%,60%,100%{transform:rotate(0)}10%{transform:rotate(-12deg)}20%{transform:rotate(12deg)}30%{transform:rotate(-10deg)}40%{transform:rotate(10deg)}50%{transform:rotate(0)}}
+  /* Chat typing dots */
+  .ben-chat .dot-1{animation:dotHop 1.4s ease-in-out infinite}
+  .ben-chat .dot-2{animation:dotHop 1.4s ease-in-out .2s infinite}
+  .ben-chat .dot-3{animation:dotHop 1.4s ease-in-out .4s infinite}
+  @keyframes dotHop{0%,60%,100%{transform:translateY(0);opacity:.65}30%{transform:translateY(-2.5px);opacity:1}}
+  /* Map pin bounce */
+  .ben-pin .pin-bounce{transform-origin:20px 29px;animation:pinBounce 1.8s ease-in-out infinite}
+  .ben-pin .pin-shadow{transform-origin:20px 30px;animation:pinShadow 1.8s ease-in-out infinite}
+  @keyframes pinBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+  @keyframes pinShadow{0%,100%{transform:scaleX(1);opacity:.75}50%{transform:scaleX(.65);opacity:.35}}
+  /* Infinity glow dash */
+  .ben-inf .inf-path{stroke-dasharray:62;stroke-dashoffset:0;animation:infDraw 2.6s linear infinite}
+  @keyframes infDraw{0%{stroke-dashoffset:62}50%{stroke-dashoffset:0}100%{stroke-dashoffset:-62}}
+  /* Sparkles twinkle */
+  .ben-spark .sp-main{transform-origin:19px 17px;animation:spSpin 2.8s ease-in-out infinite}
+  .ben-spark .sp-mini{transform-origin:29px 28px;animation:spTwinkle 1.6s ease-in-out infinite}
+  @keyframes spSpin{0%,100%{transform:scale(1) rotate(0deg)}50%{transform:scale(1.12) rotate(12deg)}}
+  @keyframes spTwinkle{0%,100%{transform:scale(.7);opacity:.45}50%{transform:scale(1.25);opacity:1}}
+  /* Ticket & Tag wiggle */
+  .ben-ticket .ticket-wiggle{transform-origin:20px 20px;animation:tktWig 2.6s ease-in-out infinite}
+  @keyframes tktWig{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+  .pkg-illus{display:inline-flex;align-items:center;justify-content:center;border-radius:12px;filter:drop-shadow(0 3px 6px rgba(15,23,42,.12))}
+  .pkg-crown .crown-bob{transform-origin:22px 24px;animation:crownBob 2.2s ease-in-out infinite}
+  @keyframes crownBob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-2.5px) rotate(3deg)}}
+  .pkg-bolt .bolt-zap{transform-origin:22px 22px;animation:boltZap 1.8s ease-in-out infinite}
+  @keyframes boltZap{0%,100%{transform:scale(1)}45%{transform:scale(1.12)}55%{transform:scale(.95)}}
+  /* Play pulse */
+  .ben-play .play-ring{transform-origin:20px 20px;animation:playPulse 1.8s ease-in-out infinite}
+  @keyframes playPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+  /* Matikan putar penuh SVG agar gambar animasi tetap terbaca rapi */
+  #benefitContent>.masuk svg{animation:none!important}
+
   @media (prefers-reduced-motion:reduce){
     .sig-tower path,#appHeader::after,.sig-bars i{animation:none!important;opacity:1}
     .sig-ring{display:none}
@@ -2124,7 +2341,7 @@ if(kanan[0])lipat(kanan[0],"Hasil Cashback",false);
 })();
 </script>
 
-<!-- Logo tab + animasi paket & benefit -->
+<!-- Logo tab + animasi paket & benefit 3D -->
 <style>
   .op-logo{display:inline-flex;flex:none;background:#fff;border-radius:6px;padding:2px 4px}
   .op-logo img{height:18px;width:auto;display:block}
@@ -2135,19 +2352,83 @@ if(kanan[0])lipat(kanan[0],"Hasil Cashback",false);
   #packageGrid>.pilih::after{content:"";position:absolute;inset:0;pointer-events:none;transform:translateX(-100%);
     background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.9) 50%,transparent 70%);animation:kilau .8s .1s ease}
   @keyframes kilau{to{transform:translateX(100%)}}
-  @keyframes benefitMasuk{from{opacity:0;transform:translateX(-22px)}}
-  #benefitContent>.masuk{animation:benefitMasuk .4s ease-out backwards}
-  @keyframes ikonGoyang{30%{transform:scale(1.35) rotate(-12deg)}60%{transform:scale(1.1) rotate(10deg)}}
-  #benefitContent>.masuk svg{animation:ikonGoyang .6s ease;animation-delay:inherit}
+
+  /* === ANIMASI 3D KOLOM BENEFIT (HALUS, ANTI-GETER) === */
+  #benefitContent{
+    perspective: 1100px;
+  }
+  .benefit-card-3d{
+    position: relative;
+    overflow: hidden;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    transform: translateZ(0);
+    transition: transform .25s cubic-bezier(.22,.61,.36,1), box-shadow .25s ease, border-color .25s ease, background-color .25s ease;
+    box-shadow: 0 2px 6px rgba(15,23,42,.04), 0 1px 2px rgba(15,23,42,.05);
+  }
+  .benefit-card-3d::before{
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    border-radius: inherit;
+    background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255,255,255,.75) 0%, rgba(255,255,255,0) 60%);
+    transition: opacity .25s ease;
+  }
+  .benefit-card-3d:hover{
+    border-color: #cbd5e1;
+    background-color: #ffffff;
+    transform: translateY(-2px) scale(1.01);
+    box-shadow: 0 10px 20px -8px rgba(15,23,42,.12), 0 3px 8px -4px rgba(15,23,42,.06);
+  }
+  .benefit-card-3d:hover::before{
+    opacity: 1;
+  }
+  .benefit-card-3d .benefit-layer{
+    position: relative;
+    z-index: 1;
+  }
+
+  @keyframes benefitFlip3D{
+    0%{
+      opacity: 0;
+      transform: perspective(1000px) rotateX(-24deg) translateY(12px) scale(.97);
+    }
+    100%{
+      opacity: 1;
+      transform: perspective(1000px) rotateX(0deg) translateY(0) scale(1);
+    }
+  }
+  #benefitContent>.masuk{
+    transform-origin: center top;
+    animation: benefitFlip3D .45s cubic-bezier(.22,1,.36,1) backwards;
+  }
+  @keyframes ikonPutar3D{
+    0%{ transform: rotateY(0deg) scale(1); }
+    45%{ transform: rotateY(180deg) scale(1.25); }
+    100%{ transform: rotateY(360deg) scale(1); }
+  }
+  #benefitContent>.masuk svg{
+    animation: ikonPutar3D .75s ease backwards;
+    animation-delay: inherit;
+  }
+
   @media (prefers-reduced-motion:reduce){
     #packageGrid>*,#packageGrid>*::after,#benefitContent>*,#benefitContent svg{animation:none!important}
-    #packageGrid>.pilih::after{display:none}
+    #packageGrid>.pilih::after,.benefit-card-3d::before{display:none}
+    .benefit-card-3d,.benefit-card-3d .benefit-layer{transform:none!important;transition:none!important}
   }
 </style>
 <script>
 (function(){
   function masuk(anak){
-    Array.prototype.forEach.call(anak,function(el,n){el.classList.add('masuk');el.style.animationDelay=(n*.07)+'s'});
+    Array.prototype.forEach.call(anak,function(el,n){
+      el.classList.remove('masuk');
+      void el.offsetWidth;
+      el.classList.add('masuk');
+      el.style.animationDelay=(n*.08)+'s';
+    });
   }
   function pantau(id,fn){
     var el=document.getElementById(id);
@@ -2163,11 +2444,38 @@ if(kanan[0])lipat(kanan[0],"Hasil Cashback",false);
     var cek=el.querySelector('[data-lucide="check-circle-2"],.lucide-check-circle-2,.lucide-circle-check');
     if(cek)cek.closest('button').classList.add('pilih');
   });
-  // benefit hanya dianimasikan kalau isinya berubah, bukan tiap ketik angka
+  // benefit hanya dianimasikan 3D kalau isinya berubah, bukan tiap ketik angka
   pantau('benefitContent',function(el){
     var k=el.textContent.replace(/\s+/g,' ');
     if(k!==kunciBenefit){kunciBenefit=k;masuk(el.children)}
+    pasangTilt3D(el);
   });
+
+  // Jalankan ulang animasi 3D saat accordion Detail Benefit dibuka
+  document.addEventListener('toggle',function(e){
+    var d=e.target;
+    if(d&&d.open&&d.querySelector&&d.querySelector('#benefitContent')){
+      var bc=document.getElementById('benefitContent');
+      if(bc)masuk(bc.children);
+    }
+  },true);
+
+  // Efek kilau lembut mengikuti pointer tanpa menggetarkan posisi kartu
+  function pasangTilt3D(container){
+    if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+    Array.prototype.forEach.call(container.querySelectorAll('.benefit-card-3d'),function(card){
+      if(card.dataset.tiltReady)return;
+      card.dataset.tiltReady='1';
+      card.addEventListener('pointermove',function(ev){
+        if(ev.pointerType==='touch')return;
+        var r=card.getBoundingClientRect();
+        var px=(ev.clientX-r.left)/r.width;
+        var py=(ev.clientY-r.top)/r.height;
+        card.style.setProperty('--gx',(px*100)+'%');
+        card.style.setProperty('--gy',(py*100)+'%');
+      });
+    });
+  }
 })();
 </script>
 
