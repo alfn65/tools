@@ -45,14 +45,25 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px
 <header><svg id="hero" width="90" height="120"></svg><h1>TecProtec</h1><div>HP jatuh? Tenang, perbaikan tanpa batas · by bolttech</div>
 <p><button id="pasang">📲 Install Aplikasi</button></p><small id="info" style="color:#fff"></small></header>
 
+<section id="pasti"><h2>Apa itu PASTI?</h2><small>Tap hurufnya, Kak.</small><div id="huruf"></div><div id="materi" aria-live="polite"></div>
+<small>SPESIAL: <b>Flagship Forever</b>, buyback 50% untuk upgrade · khusus iPhone 18 Series.</small></section>
+<style>#huruf{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0}
+#huruf button{aspect-ratio:1;padding:0;font-size:30px;font-weight:900;color:#e8c95a;background:#12285a;border:2px solid #c9a227;border-radius:12px;animation:lompat 2.5s ease-in-out infinite}
+#huruf button:nth-child(2){animation-delay:.15s}#huruf button:nth-child(3){animation-delay:.3s}#huruf button:nth-child(4){animation-delay:.45s}#huruf button:nth-child(5){animation-delay:.6s}
+#huruf button.on{background:#c9a227;color:#0b1a3a;animation:putar .6s}
+@keyframes lompat{0%,70%,100%{transform:none}82%{transform:translateY(-8px)}}@keyframes putar{from{transform:rotateY(360deg) scale(.7)}}
+#materi>div{text-align:center;border:2px solid #c9a227;border-radius:14px;padding:16px;margin-bottom:10px;animation:muncul .5s cubic-bezier(.2,1.5,.4,1) both}
+#materi .ik{font-size:54px;display:inline-block;animation:gerak 1.6s ease-in-out infinite}#materi h3{margin:6px 0;color:#12285a;font-size:19px}
+#materi ul{text-align:left;margin:8px 0 0;padding-left:20px}#materi li{animation:geserin .4s both}#materi li:nth-child(2){animation-delay:.15s}#materi li:nth-child(3){animation-delay:.3s}
+@keyframes muncul{from{opacity:0;transform:scale(.6) translateY(-20px)}}@keyframes gerak{50%{transform:translateY(-7px) rotate(8deg)}}@keyframes geserin{from{opacity:0;transform:translateX(-24px)}}</style>
 <section><h2>1. Harga HP (harga akhir invoice, setelah diskon)</h2>
 <input type="text" id="harga" inputmode="numeric" placeholder="Rp 0">
 <p id="band" class="mut">Masukkan harga HP.</p><div class="g" id="tenor"></div>
 <label class="r"><input type="checkbox" id="ip18"><span>iPhone 18 Series + Flagship Forever<br><small>12 bln tambah Rp 499.000; 24 & 36 bln sudah termasuk</small></span></label></section>
 
-<section><details open><summary><b>Tabel harga & band</b></summary>
+<section><details><summary><b>Tabel harga & band</b></summary>
 <div style="overflow-x:auto"><table id="tabel"></table></div>
-<div class="form"><button type="button" id="edit">Harga Tecprotec Terupdate</button><input type="password" id="pinH" placeholder="PIN" hidden><button type="button" id="simpanH" class="utama" hidden>Simpan ke Google Sheet</button><small id="msgH"></small></div></details></section>
+<div class="form"><button type="button" id="edit">✏️ Edit harga</button><input type="password" id="pinH" placeholder="PIN" hidden><button type="button" id="simpanH" class="utama" hidden>Simpan ke Google Sheet</button><small id="msgH"></small></div></details></section>
 
 <section><h2>2. Benefit yang didapat</h2><ul id="benefit"></ul></section>
 
@@ -137,7 +148,7 @@ $("tenor").onclick=e=>{const b=e.target.closest("button");if(b){tenor=+b.dataset
 let edit=false,cap="";
 const angka=v=>+String(v).replace(/\D/g,"");
 function tabel(){$("tabel").innerHTML="<tr><th>Band</th><th>Harga HP</th><th>12 bln</th><th>24 bln</th><th>36 bln</th></tr>"+BAND.map((r,i)=>{const min=i?BAND[i-1][0]+1:1000001,sel=(v,k)=>edit?`<input inputmode="numeric" data-r="${i}" data-k="${k}" value="${v}" aria-label="Band ${i+1} kolom ${k+1}">`:rp(v);return `<tr><th>${i+1}</th><td>${rp(min)} –<br>${sel(r[0],0)}</td>${[1,2,3].map(k=>`<td>${sel(r[k],k)}</td>`).join("")}</tr>`}).join("")}
-function modeEdit(v){edit=v;$("edit").textContent=v?"Batal":"Harga Tecprotec Terupdate";$("pinH").hidden=$("simpanH").hidden=!v;tabel()}
+function modeEdit(v){edit=v;$("edit").textContent=v?"Batal":"✏️ Edit harga";$("pinH").hidden=$("simpanH").hidden=!v;tabel()}
 function pakaiHarga(h){if(!Array.isArray(h)||!h.length)return;BAND=h;if(!edit)tabel();hitung()}
 $("edit").onclick=()=>{$("msgH").textContent="";modeEdit(!edit);if(!edit)tampil()};
 $("simpanH").onclick=async()=>{const m=$("msgH");if(!API){m.textContent="Google Sheet belum disambungkan.";return}
@@ -178,4 +189,96 @@ tombol.onclick=()=>{if(janji){janji.prompt();janji=null;return}
 </script><style>@view-transition{navigation:auto}#keHome{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:45;background:#12285a;color:#fff;border:2px solid #d9b640;border-radius:99px;padding:11px 18px;font:700 14px system-ui,sans-serif;box-shadow:0 6px 18px #0005;cursor:pointer;width:auto}body{padding-bottom:80px}#installAppBtn,#pasang,#info{display:none!important}</style>
 <button type="button" id="keHome">⌂ Home</button>
 <script>document.getElementById("keHome").onclick=function(){var dari;try{dari=sessionStorage.getItem("dariHome")}catch(e){}if(dari&&history.length>1)history.back();else location.replace("./")}</script>
+<style>section summary{cursor:pointer;display:flex;justify-content:space-between;gap:8px;align-items:center;list-style:none}section summary::-webkit-details-marker{display:none}section summary::after{content:"▼";font-size:12px;color:#c9a227}section details[open]>summary::after{content:"▲"}section summary h2{margin:0}section details[open]>summary{margin-bottom:10px}</style><script>document.querySelectorAll("main section").forEach(function(s,i){if(s.querySelector(":scope>details"))return;var h=s.querySelector("h2"),d=document.createElement("details"),m=document.createElement("summary");d.open=!i;m.append(h);d.append(m,...s.childNodes);s.append(d)})</script>
+<style>#list{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px;padding:10px 2px}
+#list img{aspect-ratio:1;object-fit:cover;border-radius:12px;border:2px solid #c9a227;box-shadow:0 10px 20px #12285a33;cursor:zoom-in;animation:buble 3.6s ease-in-out infinite}
+#list>div:nth-child(2n) img{animation-duration:4.4s;animation-delay:-1.5s}#list>div:nth-child(3n) img{animation-duration:5s;animation-delay:-2.8s}
+@keyframes buble{0%,100%{transform:translate(0,0) rotate(-1deg)}33%{transform:translate(3px,-9px) rotate(1.2deg)}66%{transform:translate(-3px,-4px) rotate(-.4deg)}}
+#zoom{position:fixed;inset:0;z-index:100;background:#000e;overflow:hidden;touch-action:none}#zoom[hidden]{display:none}
+#zoom img{width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none}
+#zoom p{position:absolute;left:0;right:0;bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;gap:10px;margin:0}
+#zoom button{min-width:52px;font-size:20px;background:#fff;color:#12285a}</style><div id="zoom" hidden><img alt="Foto klaim diperbesar" referrerpolicy="no-referrer"><p><button type="button" data-z="-">−</button><button type="button" data-z="+">+</button><button type="button" data-z="x">✕ Tutup</button></p></div>
+<script>(function(){
+var Z=document.getElementById("zoom"),I=Z.querySelector("img"),P=new Map,s=1,x=0,y=0,geser=0,tap=0;
+function pasang(){s=Math.max(1,Math.min(5,s));var mx=innerWidth*(s-1)/2,my=innerHeight*(s-1)/2;x=Math.max(-mx,Math.min(mx,x));y=Math.max(-my,Math.min(my,y));I.style.transform="translate("+x+"px,"+y+"px) scale("+s+")"}
+function skala(n){var l=s;s=Math.max(1,Math.min(5,n));x*=s/l;y*=s/l;pasang()}
+function tutup(){Z.hidden=true;P.clear();I.removeAttribute("src")}
+document.getElementById("list").addEventListener("click",function(e){if(e.target.tagName!="IMG")return;I.src=e.target.src;I.src=e.target.src.replace("sz=w800","sz=w2000");s=1;x=y=0;pasang();Z.hidden=false});
+Z.addEventListener("click",function(e){var z=e.target.dataset.z;if(z=="x")tutup();else if(z)skala(z=="+"?s*1.5:s/1.5)});
+I.addEventListener("pointerdown",function(e){I.setPointerCapture(e.pointerId);P.set(e.pointerId,[e.clientX,e.clientY]);if(P.size==1)geser=0});
+I.addEventListener("pointermove",function(e){var a=P.get(e.pointerId);if(!a)return;var dx=e.clientX-a[0],dy=e.clientY-a[1];
+if(P.size==2){var b;P.forEach(function(v,k){if(k!=e.pointerId)b=v});var d0=Math.hypot(a[0]-b[0],a[1]-b[1]),d1=Math.hypot(e.clientX-b[0],e.clientY-b[1]);if(d0)skala(s*d1/d0);geser=99}else{x+=dx;y+=dy;geser+=Math.abs(dx)+Math.abs(dy);pasang()}
+P.set(e.pointerId,[e.clientX,e.clientY])});
+I.addEventListener("pointerup",function(e){P.delete(e.pointerId);if(geser<10&&!P.size){var n=Date.now();if(n-tap<300){skala(s>1?1:2.5);tap=0}else tap=n}});
+I.addEventListener("pointercancel",function(e){P.delete(e.pointerId)});
+Z.addEventListener("wheel",function(e){e.preventDefault();skala(e.deltaY<0?s*1.2:s/1.2)},{passive:false});
+addEventListener("keydown",function(e){if(e.key=="Escape")tutup()});
+})()</script>
+<script>(function(){
+var D=[["P","Perbaikan Tanpa Batas","🛠️",["Semua perangkat (HP, tablet, smartwatch, TV, laptop), rusak berapa kali pun","Kerusakan fisik & cairan yang tidak disengaja; cacat pabrik tidak termasuk","Biaya layanan 5% dari harga perangkat tiap perbaikan"]],
+["A","Antar Jemput Gratis","🚚",["Perangkat dijemput & diantar se-Indonesia","TV diperbaiki di tempat"]],
+["S","Siber Proteksi by ID Protection","🛡️",["Notifikasi dini saat data pribadi bocor (bukan memblokir akses)","Gratis, khusus smartphone: paket 12 / 24 / 36 bln dapat 6 / 12 / 18 bln","Yang dipantau: email, no. telepon, rekening, kartu kredit, paspor"]],
+["T","Transfer Periode Layanan","🔄",["Sisa periode pindah ke HP baru · khusus smartphone paket 24 & 36 bln","Syarat: sudah berjalan minimal 6 bulan, HP baru wajib beli TecProtec","Sisa di bawah 6 bln → 3 bln · 6–12 bln → 6 bln · di atas 12 bln → 9 bln"]],
+["I","Instan dan Praktis","⚡",["Proses mudah, tanpa ribet","Ajukan perbaikan lewat Online Portal atau ERASPACE"]]];
+var H=document.getElementById("huruf"),M=document.getElementById("materi");
+D.forEach(function(d){var b=document.createElement("button");b.type="button";b.textContent=d[0];b.setAttribute("aria-label",d[1]);H.append(b);
+b.onclick=function(){[].forEach.call(H.children,function(x){x.className=x==b?"on":""});
+M.innerHTML='<div><span class="ik">'+d[2]+'</span><h3>'+d[0]+' = '+d[1]+'</h3><ul><li>'+d[3].join("</li><li>")+'</li></ul></div>'}})})()</script>
+<style>ol.alur{list-style:none;padding:0;position:relative}ol.alur::before,#garis{content:"";position:absolute;left:21px;top:8px;width:4px;border-radius:4px}
+ol.alur::before{bottom:8px;background:#e6dcc0}#garis{background:#c9a227;height:0;transition:height .7s}
+ol.alur li{position:relative;margin:0 0 10px;padding:10px 10px 10px 58px;min-height:48px;border:2px solid transparent;border-radius:12px;transition:.5s;cursor:pointer}
+ol.alur li{opacity:.45}ol.alur li.lewat{opacity:1}ol.alur li.kini{opacity:1;border-color:#c9a227;background:#fff8e1;transform:scale(1.02);box-shadow:0 8px 18px #12285a22}
+ol.alur i{position:absolute;left:1px;top:8px;width:44px;height:44px;border-radius:50%;background:#fff;border:2px solid #c9a227;display:grid;place-items:center;font-style:normal;font-size:22px;z-index:1}
+ol.alur li.lewat i{background:#12285a}ol.alur li.kini i{background:#c9a227;animation:denyut 1s infinite}
+ol.alur li.kini i span{display:inline-block;animation:aksi .8s ease-in-out infinite}
+@keyframes denyut{from{box-shadow:0 0 0 0 #c9a227aa}to{box-shadow:0 0 0 12px #c9a22700}}@keyframes aksi{50%{transform:translateY(-4px) rotate(10deg)}}</style>
+<script>(function(){
+var O=[].find.call(document.querySelectorAll("main ol"),function(o){return o.textContent.indexOf("Ajukan")>-1});if(!O)return;
+var L=[].slice.call(O.children),ikon=["📝","✅","💳","🛵","🛠️","📦"],n=0,timer;
+O.className="alur";var G=document.createElement("span");G.id="garis";
+L.forEach(function(li,k){var i=document.createElement("i"),s=document.createElement("span");s.textContent=ikon[k];i.append(s);li.prepend(i);li.onclick=function(e){if(e.target.closest("a"))return;stop();tampil(k)}});
+O.append(G);
+var B=document.createElement("button");B.type="button";B.className="utama";B.textContent="▶ Putar alur klaim";O.before(B);
+function tampil(k){n=k;O.classList.add("jalan");L.forEach(function(li,j){li.classList.toggle("kini",j==k);li.classList.toggle("lewat",j<k)});G.style.height=Math.max(0,L[k].offsetTop+20)+"px"}
+function stop(){clearInterval(timer);B.textContent="▶ Putar alur klaim"}
+function putar(){stop();tampil(0);B.textContent="⏸ Berhenti";timer=setInterval(function(){if(n>=L.length-1)stop();else tampil(n+1)},2500)}
+B.onclick=function(){B.textContent[0]=="⏸"?stop():putar()};
+var d=O.closest("details");if(d)d.addEventListener("toggle",function(){if(d.open)return;stop();O.classList.remove("jalan");L.forEach(function(li){li.classList.remove("kini","lewat")});G.style.height="0"});
+})()</script>
+<style>#benefit{list-style:none;padding:0;margin:0}#benefit li{display:flex;gap:12px;align-items:center;margin:8px 0;padding:10px;border:1px solid #c9a22799;border-left:5px solid #c9a227;border-radius:12px;background:linear-gradient(90deg,#fff8e1,#fff)}
+#benefit i{flex:none;width:44px;height:44px;border-radius:50%;background:#12285a;display:grid;place-items:center;font-style:normal;font-size:22px}
+#benefit i span{display:inline-block;animation:goyang 1.8s ease-in-out infinite}#benefit li:nth-child(2n) i span{animation-delay:-.6s}#benefit li:nth-child(3n) i span{animation-delay:-1.2s}
+#benefit.masuk li{animation:terbang .5s cubic-bezier(.2,1.4,.4,1) both;animation-delay:calc(var(--k)*.15s)}
+@keyframes goyang{50%{transform:translateY(-4px) scale(1.18) rotate(8deg)}}@keyframes terbang{from{opacity:0;transform:translateX(-40px) scale(.85)}}</style>
+<script>(function(){
+var U=document.getElementById("benefit"),lama="";
+var I=[["Unlimited","♾️"],["Biaya","💰"],["Antar","🚚"],["Perpanjangan","📅"],["Garansi","✅"],["luar negeri","✈️"],["Siber","🛡️"],["tambahan periode","🎁"],["transfer","🔄"],["Flagship","📱"]];
+function main(){U.classList.remove("masuk");void U.offsetWidth;U.classList.add("masuk")}
+function hias(){var baru=U.textContent;
+[].forEach.call(U.children,function(li,k){if(li.querySelector("i"))return;var c=I.find(function(x){return li.textContent.indexOf(x[0])>-1}),i=document.createElement("i"),s=document.createElement("span"),d=document.createElement("div");s.textContent=c?c[1]:"⭐";i.append(s);d.append.apply(d,[].slice.call(li.childNodes));li.style.setProperty("--k",k);li.append(i,d)});
+if(baru!=lama){lama=baru;main()}else U.classList.remove("masuk")}
+new MutationObserver(hias).observe(U,{childList:true});hias();
+var d=U.closest("details");if(d)d.addEventListener("toggle",function(){if(d.open)main()});
+})()</script>
+<style>#edit:not(:has(~#simpanH:not([hidden]))){display:none}
+#tabel{border-collapse:separate;border-spacing:0 7px;font-size:12px}#tabel th,#tabel td{padding:10px 7px;border:0;text-align:center}
+#tabel tr:first-child th{background:#12285a;color:#e8c95a;font-size:12px;user-select:none}
+#tabel tr:not(:first-child)>*{background:#f4f6fd;border-block:1px solid #dfe3f3;transition:background .3s}
+#tabel tr:nth-child(odd):not(:first-child)>*{background:#fff8e1}
+#tabel tr>:first-child{border-radius:12px 0 0 12px}#tabel tr>:last-child{border-radius:0 12px 12px 0}
+#tabel tr:not(:first-child)>th{color:#e8c95a;background:#1f3c7d;font-size:15px}
+#tabel td+td{font-weight:800;color:#12285a}
+#tabel tr.pilih>*{background:#c9a227!important;color:#0b1a3a;font-weight:800}
+#tabel tr.pilih td.tn{background:#12285a!important;color:#fff;font-size:13px;animation:kilau 1.2s ease-in-out infinite}
+@keyframes kilau{50%{box-shadow:0 0 14px 3px #c9a227}}
+#tabel.masuk tr{animation:terbang .45s both}#tabel.masuk tr:nth-child(2n){animation-delay:.1s}#tabel.masuk tr:nth-child(3n){animation-delay:.18s}</style>
+<script>(function(){
+var T=document.getElementById("tabel"),B=document.getElementById("band"),N=document.getElementById("tenor"),n=0,w;
+function tandai(){var m=B.textContent.match(/^Band (\d+)/),b=N.querySelector("button.on"),k=b?b.dataset.t/12+1:0;
+[].forEach.call(T.rows,function(r,i){var p=!!m&&i==+m[1];r.classList.toggle("pilih",p);[].forEach.call(r.cells,function(c,j){c.classList.toggle("tn",p&&j==k)})})}
+[T,B,N].forEach(function(e){new MutationObserver(tandai).observe(e,{childList:true,subtree:true})});tandai();
+var d=T.closest("details");d.addEventListener("toggle",function(){T.classList.toggle("masuk",d.open)});
+T.addEventListener("click",function(e){var h=e.target.closest("th");if(!h||h.textContent!="Band")return;clearTimeout(w);w=setTimeout(function(){n=0},1500);if(++n==5){n=0;document.getElementById("edit").click()}});
+})()</script>
+<script>(function(){var d=document.querySelector("#pasti details");if(d)d.addEventListener("toggle",function(){if(d.open)return;document.getElementById("materi").innerHTML="";[].forEach.call(document.getElementById("huruf").children,function(b){b.className=""})})})()</script>
 </body></html>

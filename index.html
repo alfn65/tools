@@ -1,22 +1,26 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Tools Jualan</title>
-<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#12285a">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#1c4fa0">
 <style>
 @view-transition{navigation:auto}*{box-sizing:border-box}
-body{margin:0;min-height:100vh;font:15px/1.5 system-ui,sans-serif;color:#111a30;background:linear-gradient(180deg,#0b1a3a 0,#1f3c7d 270px,#fff 270px)}
-main{max-width:520px;margin:auto;padding:calc(32px + env(safe-area-inset-top,0px)) 18px 30px}
-header{text-align:center;color:#fff;margin-bottom:26px}h1{margin:6px 0 0;color:#e8c95a;font-size:28px}header img{width:76px;border-radius:20px;animation:apung 3s ease-in-out infinite}
-.k{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid #e6dcc0;border-top:4px solid var(--c);border-radius:20px;padding:20px;margin:16px 0;text-decoration:none;color:inherit;box-shadow:0 12px 30px #12285a26;animation:masuk .6s both;transition:transform .15s}
+body{margin:0;min-height:100vh;font:15px/1.5 system-ui,sans-serif;color:#14294d;background:linear-gradient(180deg,#fff,#f3f7fb 60%,#e6eff9);overflow-x:hidden}
+body::before,body::after{content:"";position:fixed;z-index:-1;width:380px;height:380px;border-radius:50%;border:34px solid;opacity:.14;animation:putar 14s linear infinite}
+body::before{top:-200px;right:-160px;border-color:#f7941d #f9b233 transparent transparent}
+body::after{bottom:-210px;left:-170px;border-color:transparent transparent #1c4fa0 #29a9e6}
+main{max-width:520px;margin:auto;padding:calc(20px + env(safe-area-inset-top,0px)) 18px 30px}
+header{text-align:center;margin-bottom:20px}header img{width:190px;max-width:60%;mix-blend-mode:multiply;animation:apung 3.5s ease-in-out infinite}
+h1{margin:0;font-size:32px;color:#1c4fa0}h1 span{color:#f58a1f}header div{color:#566a8c}
+.k{display:flex;gap:14px;align-items:center;background:#fff;border-radius:22px;padding:18px;margin:14px 0;text-decoration:none;color:inherit;box-shadow:0 10px 28px #1c4fa01f;border-left:6px solid var(--c);animation:masuk .6s both;transition:transform .15s}
 .k:nth-of-type(2){animation-delay:.12s}.k:active{transform:scale(.97)}
-.i{flex:none;width:60px;height:60px;border-radius:18px;background:var(--c);display:grid;place-items:center;font-size:30px}
-.k b{font-size:18px;display:block}.k small{color:#55607a}.k em{margin-left:auto;font-style:normal;font-size:26px;color:var(--c);animation:geser 1.4s ease-in-out infinite}
-button{display:block;margin:24px auto 8px;background:#12285a;color:#fff;border:2px solid #d9b640;border-radius:99px;padding:12px 24px;font:700 15px system-ui,sans-serif}
-p{text-align:center;color:#55607a;font-size:13px}
-@keyframes masuk{from{opacity:0;transform:translateY(24px)}}@keyframes apung{50%{transform:translateY(-7px)}}@keyframes geser{50%{transform:translateX(5px)}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.i{flex:none;width:58px;height:58px;border-radius:18px;background:linear-gradient(135deg,var(--d),var(--c));display:grid;place-items:center;font-size:28px}
+.k b{font-size:18px;display:block;color:#1c4fa0}.k small{color:#566a8c}.k em{margin-left:auto;font-style:normal;font-size:28px;color:var(--c);animation:geser 1.4s ease-in-out infinite}
+button{display:block;margin:24px auto 8px;background:linear-gradient(90deg,#1c4fa0,#1f8fd6);color:#fff;border:0;border-radius:99px;padding:13px 28px;font:700 15px system-ui,sans-serif;box-shadow:0 8px 20px #1c4fa040}
+p{text-align:center;color:#566a8c;font-size:13px}
+@keyframes masuk{from{opacity:0;transform:translateY(24px)}}@keyframes apung{50%{transform:translateY(-8px)}}@keyframes geser{50%{transform:translateX(5px)}}@keyframes putar{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){*,body::before,body::after{animation:none!important}}
 </style></head><body><main>
-<header><img src="icon-192.png" alt=""><h1>Tools Jualan</h1><div>Mau push apa hari ini?</div></header>
-<a class="k" href="tecprotec.html" style="--c:#12285a"><span class="i">🛡️</span><span><b>TecProtec</b><small>Harga per band, simulasi klaim, testimoni</small></span><em>›</em></a>
-<a class="k" href="operator.html" style="--c:#d97706"><span class="i">📶</span><span><b>Kalkulator Operator</b><small>Bundling IM3 Platinum, XL PRIO, cashback POS</small></span><em>›</em></a>
+<header><img src="logo.jpg" alt="Logo Tools Jualan"><h1>Tools <span>Jualan</span></h1><div>Mau push apa hari ini?</div></header>
+<a class="k" href="tecprotec.html" style="--c:#1c4fa0;--d:#29a9e6"><span class="i">🛡️</span><span><b>TecProtec</b><small>Harga per band, simulasi klaim, testimoni</small></span><em>›</em></a>
+<a class="k" href="operator.html" style="--c:#f58a1f;--d:#f9b233"><span class="i">📶</span><span><b>Kalkulator Operator</b><small>Bundling IM3 Platinum, XL PRIO, cashback POS</small></span><em>›</em></a>
 <button id="pasang">📲 Install Aplikasi</button><p id="info"></p>
 </main><script>
 document.querySelectorAll(".k").forEach(a=>a.addEventListener("click",()=>{try{sessionStorage.setItem("dariHome","1")}catch(e){}}));

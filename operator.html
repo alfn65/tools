@@ -2055,5 +2055,13 @@ _Harga dan ketersediaan paket dapat berubah sewaktu-waktu._`;
 <style>@view-transition{navigation:auto}#keHome{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:45;background:#12285a;color:#fff;border:2px solid #d9b640;border-radius:99px;padding:11px 18px;font:700 14px system-ui,sans-serif;box-shadow:0 6px 18px #0005;cursor:pointer;width:auto}body{padding-bottom:80px}#installAppBtn,#pasang,#info{display:none!important}</style>
 <button type="button" id="keHome">⌂ Home</button>
 <script>document.getElementById("keHome").onclick=function(){var dari;try{dari=sessionStorage.getItem("dariHome")}catch(e){}if(dari&&history.length>1)history.back();else location.replace("./")}</script>
+<style>.lipat>summary{cursor:pointer;display:flex;justify-content:space-between;align-items:center;list-style:none;background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:13px 16px;font-weight:800;font-size:14px}.lipat>summary::-webkit-details-marker{display:none}.lipat>summary::after{content:"▼";font-size:11px}.lipat[open]>summary::after{content:"▲"}.lipat[open]>summary{margin-bottom:8px}.lipat:has(>.hidden){display:none}</style><script>(function(){
+function lipat(k,judul,buka){var d=document.createElement("details"),s=document.createElement("summary");d.className="lipat";d.open=buka;s.textContent=judul;k.before(d);d.append(s,k)}
+var v=document.getElementById("cashbackView"),A=v.previousElementSibling;
+[["Pilih Paket",1],["Data Harga HP & Tenor"],["Total Bayar / Bulan"],["Detail Benefit Paket"]].reduce(function(c,x){c.push(x);return c},[]).map(function(x,i){return[A.children[i],x]}).forEach(function(p){if(p[0])lipat(p[0],p[1][0],!!p[1][1])});
+var kiri=v.children[0].children,kanan=v.children[1].children;
+if(kiri[0])lipat(kiri[0],"Hitung Cashback (Harga Promo POS)",true);
+if(kanan[0])lipat(kanan[0],"Hasil Cashback",false);
+})()</script>
 </body>
 </html>
