@@ -24,6 +24,20 @@
     simpan("tp-antre", antre); kirim();
   }
   addEventListener("online", kirim);
+
+  // Pertanyaan tidak diulang kalau masuk lagi dalam 5 menit
+  window.tpJeda = function (tool, id) {
+    const box = document.getElementById(id), k = "tp-lewat-" + tool;
+    const baru = () => Date.now() - ambil(k, 0) < 5 * 60 * 1000;
+    const sentuh = () => { if (box.hidden) simpan(k, Date.now()); };
+    if (baru()) box.hidden = true;
+    sentuh();
+    new MutationObserver(sentuh).observe(box, { attributes: true }); // begitu survei selesai
+    setInterval(() => { if (!document.hidden) sentuh(); }, 15000);
+    addEventListener("pagehide", sentuh);
+    document.addEventListener("visibilitychange", () => { if (document.hidden) sentuh(); });
+    addEventListener("pageshow", e => { if (e.persisted && box.hidden && !baru()) location.reload(); });
+  };
   if (user) window.tpCatat = catat;
 
   if (user) {
