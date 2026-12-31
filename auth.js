@@ -18,6 +18,17 @@
     } catch (e) {}
     sibuk = false;
   }
+  // tandai setiap kiriman dengan ID HP, supaya nama konfirmasi bisa ditempel ke surveinya
+  let alat = ambil("tp-alat", "");
+  if (!alat) { alat = "hp-" + Math.random().toString(36).slice(2, 10); simpan("tp-alat", alat); }
+  const asli = window.fetch;
+  if (asli) window.fetch = function (url, opsi) {
+    try {
+      const d = JSON.parse(opsi.body);
+      if (d.app === "tec") opsi = Object.assign({}, opsi, { body: JSON.stringify(Object.assign(d, { alat: alat })) });
+    } catch (e) {}
+    return asli.call(window, url, opsi);
+  };
   window.tpCatat = function (action, extra) {
     antre.push(Object.assign({ app: "tec", action: action, waktu: Date.now() }, extra));
     simpan("tp-antre", antre); kirim();
